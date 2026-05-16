@@ -570,11 +570,135 @@
       line-height: 1.75;
     }
 
+    /* === WORK FILTER === */
+    .work-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      align-items: center;
+    }
+
+    .filter-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--fg-faint);
+      margin-right: 0.75rem;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 0.9rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--fg-dim);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .filter-btn .count {
+      color: var(--fg-faint);
+      font-size: 0.62rem;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-bright);
+      color: var(--fg);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active .count {
+      color: rgba(0, 0, 0, 0.5);
+    }
+
     /* === WORK / EXPERIMENT CARDS === */
     .work-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1.25rem;
+    }
+
+    .exp-card.hidden {
+      display: none;
+    }
+
+    .exp-card.fade-in {
+      animation: cardFade 0.4s ease;
+    }
+
+    @keyframes cardFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .exp-metrics-grid.three {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .exp-category {
+      display: inline-block;
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--fg-faint);
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px dashed var(--border);
+      width: 100%;
+    }
+
+    .exp-category .marker {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin-right: 0.5rem;
+      vertical-align: middle;
+    }
+
+    .exp-category.cat-genai .marker {
+      background: var(--accent);
+    }
+
+    .exp-category.cat-agent .marker {
+      background: var(--accent-blue);
+    }
+
+    .exp-category.cat-cv .marker {
+      background: var(--accent-warm);
+    }
+
+    .exp-category.cat-mlops .marker {
+      background: var(--accent-pink);
+    }
+
+    .exp-hook {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--fg);
+      margin-bottom: 1rem;
+      line-height: 1.5;
+      padding-left: 0.8rem;
+      border-left: 2px solid var(--accent);
     }
 
     .exp-card {
@@ -1503,172 +1627,484 @@
     <section id="work">
       <div class="section-label">
         <span class="num">02</span>
-        <span class="title">Selected Experiments</span>
+        <span class="title">Selected Experiments — filter by domain</span>
       </div>
 
-      <div class="work-grid reveal">
+      <div class="work-filter reveal">
+        <span class="filter-label">Filter:</span>
+        <button class="filter-btn active" data-cat="all">All <span class="count">10</span></button>
+        <button class="filter-btn" data-cat="genai">GenAI & RAG <span class="count">3</span></button>
+        <button class="filter-btn" data-cat="agent">Agentic AI <span class="count">3</span></button>
+        <button class="filter-btn" data-cat="cv">Computer Vision <span class="count">2</span></button>
+        <button class="filter-btn" data-cat="mlops">MLOps & Automation <span class="count">2</span></button>
+      </div>
 
-        <!-- EXP 1 -->
-        <article class="exp-card">
+      <div class="work-grid reveal" id="work-grid">
+
+        <!-- EXP 001 — Talent Matching -->
+        <article class="exp-card" data-cat="genai">
           <div class="exp-arrow">↗</div>
           <div class="exp-head">
             <span class="exp-id">exp_001 · rag-recruit</span>
             <span class="exp-status">deployed</span>
           </div>
           <div class="exp-body">
+            <span class="exp-category cat-genai"><span class="marker"></span>GenAI & RAG · Production</span>
             <h3 class="exp-title">Intelligent Talent Matching Engine</h3>
+            <div class="exp-hook">Replaced manual CV screening with traceable, reasoned candidate matches at scale.
+            </div>
             <div class="exp-tags">
               <span>RAG</span><span>Llama 3 70B</span><span>AWS Bedrock</span><span>PGVector</span>
             </div>
             <p class="exp-desc">
-              Multi-stage RAG recruitment system that replaced manual candidate screening for an HR platform.
-              Metadata-rich embeddings, hierarchical vector indexes, dual-pass scoring logic, and automated risk
-              detection — built to reason over thousands of CVs with traceable matches.
+              Multi-stage retrieval system for an HR platform: metadata-rich embeddings, hierarchical vector indexes,
+              dual-pass scoring, and automated risk detection. Built to reason over thousands of CVs with full match
+              provenance, evaluated continuously with RAGAS to keep retrieval honest.
             </p>
           </div>
-          <div class="exp-metrics-grid">
+          <div class="exp-metrics-grid three">
             <div class="exp-metric">
               <div class="lbl">retrieval prec.</div>
               <div class="val accent">+22%</div>
-              <div class="exp-sparkline">
-                <svg viewBox="0 0 100 24" preserveAspectRatio="none">
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
                   <polyline points="0,18 15,16 30,13 45,11 60,8 75,6 90,4 100,3" fill="none" stroke="#b8ff5c"
                     stroke-width="1" />
-                </svg>
-              </div>
+                </svg></div>
             </div>
             <div class="exp-metric">
-              <div class="lbl">eval framework</div>
+              <div class="lbl">eval</div>
               <div class="val">RAGAS</div>
-              <div class="exp-sparkline">
-                <svg viewBox="0 0 100 24" preserveAspectRatio="none">
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
                   <polyline points="0,15 15,12 30,14 45,10 60,11 75,8 90,7 100,5" fill="none" stroke="#5cc8ff"
                     stroke-width="1" />
-                </svg>
-              </div>
+                </svg></div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">screening Δ</div>
+              <div class="val">manual → auto</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,4 25,6 50,8 75,10 100,12" fill="none" stroke="#ff8a4c" stroke-width="1" />
+                </svg></div>
             </div>
           </div>
         </article>
 
-        <!-- EXP 2 -->
-        <article class="exp-card">
+        <!-- EXP 002 — Relocation Assistant (ModCityAI) -->
+        <article class="exp-card" data-cat="agent">
           <div class="exp-arrow">↗</div>
           <div class="exp-head">
-            <span class="exp-id">exp_002 · autoxr-cv</span>
+            <span class="exp-id">exp_002 · agentic-relocation</span>
+            <span class="exp-status">deployed</span>
+          </div>
+          <div class="exp-body">
+            <span class="exp-category cat-agent"><span class="marker"></span>Agentic AI · Production</span>
+            <h3 class="exp-title">Agentic Relocation Assistant</h3>
+            <div class="exp-hook">Helping families move to a new city — schools, neighborhoods, accessibility, all
+              answered with grounded sources.</div>
+            <div class="exp-tags">
+              <span>Agentic RAG</span><span>Tool-Calling</span><span>Web Search</span><span>Knowledge Bases</span>
+            </div>
+            <p class="exp-desc">
+              Chatbot that helps people relocate to unfamiliar cities — surfacing schools, eateries, landmarks, and
+              accessibility info. Combined curated knowledge bases with live web retrieval and a suite of fallback tools
+              for out-of-context queries, so users never hit a dead end.
+            </p>
+          </div>
+          <div class="exp-metrics-grid three">
+            <div class="exp-metric">
+              <div class="lbl">retrieval sources</div>
+              <div class="val accent">hybrid</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,15 20,10 40,14 60,8 80,11 100,6" fill="none" stroke="#5cc8ff" stroke-width="1" />
+                </svg></div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">domain coverage</div>
+              <div class="val">5+ topics</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,20 20,16 40,13 60,10 80,7 100,4" fill="none" stroke="#b8ff5c" stroke-width="1" />
+                </svg></div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">dead-end rate</div>
+              <div class="val">near-zero</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,5 25,8 50,12 75,16 100,20" fill="none" stroke="#ff8a4c" stroke-width="1" />
+                </svg></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- EXP 003 — Personal AI Companion (ModConvoAI) -->
+        <article class="exp-card" data-cat="agent">
+          <div class="exp-arrow">↗</div>
+          <div class="exp-head">
+            <span class="exp-id">exp_003 · ai-companion</span>
             <span class="exp-status shipped">shipped</span>
           </div>
           <div class="exp-body">
-            <h3 class="exp-title">AutoXR — Automated Spinal Analysis</h3>
+            <span class="exp-category cat-agent"><span class="marker"></span>Agentic AI · Multi-Tool</span>
+            <h3 class="exp-title">Personal AI Companion</h3>
+            <div class="exp-hook">A conversational agent that reads between the lines — and acts on what it hears.</div>
+            <div class="exp-tags">
+              <span>GPT-4</span><span>Multi-Tool</span><span>Intent Detection</span><span>Web Search</span>
+            </div>
+            <p class="exp-desc">
+              Always-on chat companion that infers user intent from subtle cues. Mentions of feeling unwell trigger
+              nearby-hospital lookups; plans to go out pull weather and route conditions automatically. Each tool only
+              fires when the conversation context warrants it — proactive, not pushy.
+            </p>
+          </div>
+          <div class="exp-metrics-grid three">
+            <div class="exp-metric">
+              <div class="lbl">tools integrated</div>
+              <div class="val accent">6+</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,20 20,16 40,12 60,9 80,6 100,4" fill="none" stroke="#5cc8ff" stroke-width="1" />
+                </svg></div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">intent classes</div>
+              <div class="val">multi-modal</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,15 20,12 40,14 60,10 80,11 100,7" fill="none" stroke="#b8ff5c" stroke-width="1" />
+                </svg></div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">trigger logic</div>
+              <div class="val">contextual</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,18 25,14 50,16 75,11 100,8" fill="none" stroke="#ff8a4c" stroke-width="1" />
+                </svg></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- EXP 004 — Domain-Tuned Legal LLM (BreakUpAI) -->
+        <article class="exp-card" data-cat="genai">
+          <div class="exp-arrow">↗</div>
+          <div class="exp-head">
+            <span class="exp-id">exp_004 · legal-llm-ft</span>
+            <span class="exp-status">deployed</span>
+          </div>
+          <div class="exp-body">
+            <span class="exp-category cat-genai"><span class="marker"></span>GenAI & RAG · Fine-Tuning</span>
+            <h3 class="exp-title">Domain-Tuned Legal LLM</h3>
+            <div class="exp-hook">Curated a California divorce-law corpus from scratch, then taught a base model to
+              navigate it.</div>
+            <div class="exp-tags">
+              <span>Llama 2 Fine-Tuning</span><span>Legal NLP</span><span>Domain Adaptation</span><span>Data
+                Curation</span>
+            </div>
+            <p class="exp-desc">
+              End-to-end fine-tuning project for a US legal-tech app: built the California divorce-law dataset from
+              primary sources, structured it for instruction tuning, and adapted a Llama 2 base into a domain-specialist
+              that handles jurisdiction-specific edge cases foundation models drift on.
+            </p>
+          </div>
+          <div class="exp-metrics-grid three">
+            <div class="exp-metric">
+              <div class="lbl">domain</div>
+              <div class="val accent">CA · Divorce Law</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,16 25,12 50,8 75,6 100,4" fill="none" stroke="#b8ff5c" stroke-width="1" />
+                </svg></div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">base model</div>
+              <div class="val">Llama 2</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,18 20,14 40,11 60,8 80,6 100,4" fill="none" stroke="#5cc8ff" stroke-width="1" />
+                </svg></div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">dataset</div>
+              <div class="val">custom-built</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,20 25,15 50,11 75,7 100,4" fill="none" stroke="#ff8a4c" stroke-width="1" />
+                </svg></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- EXP 005 — Autonomous Customer Support Ecosystem -->
+        <article class="exp-card" data-cat="mlops">
+          <div class="exp-arrow">↗</div>
+          <div class="exp-head">
+            <span class="exp-id">exp_005 · ai-support</span>
+            <span class="exp-status">deployed</span>
+          </div>
+          <div class="exp-body">
+            <span class="exp-category cat-mlops"><span class="marker"></span>MLOps & Automation</span>
+            <h3 class="exp-title">Autonomous Customer Support Ecosystem</h3>
+            <div class="exp-hook">From phone call to resolved Jira ticket — without a human in the middle until a
+              developer's needed.</div>
+            <div class="exp-tags">
+              <span>n8n</span><span>Twilio</span><span>Jira API</span><span>LLM Routing</span>
+            </div>
+            <p class="exp-desc">
+              End-to-end support pipeline: customer calls → Twilio captures and transcribes → LLM generates ticket
+              title, summary, and priority → Jira ticket auto-created and assigned to the right developer → resolution
+              triggers an automated callback to the customer. Closed the loop on a process that used to take hours.
+            </p>
+          </div>
+          <div class="exp-metrics-grid three">
+            <div class="exp-metric">
+              <div class="lbl">response time</div>
+              <div class="val accent">hours → secs</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,4 20,7 40,11 60,15 80,18 100,20" fill="none" stroke="#b8ff5c" stroke-width="1" />
+                </svg></div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">integrations</div>
+              <div class="val">Twilio · Jira</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,18 25,14 50,11 75,8 100,5" fill="none" stroke="#5cc8ff" stroke-width="1" />
+                </svg></div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">human steps</div>
+              <div class="val">→ dev only</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,5 25,8 50,12 75,16 100,20" fill="none" stroke="#ff5c8a" stroke-width="1" />
+                </svg></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- EXP 006 — Multi-Tool LangGraph Agent System -->
+        <article class="exp-card" data-cat="agent">
+          <div class="exp-arrow">↗</div>
+          <div class="exp-head">
+            <span class="exp-id">exp_006 · langgraph-orch</span>
+            <span class="exp-status shipped">in production</span>
+          </div>
+          <div class="exp-body">
+            <span class="exp-category cat-agent"><span class="marker"></span>Agentic AI · Orchestration</span>
+            <h3 class="exp-title">Multi-Tool LangGraph Agent System</h3>
+            <div class="exp-hook">Orchestrating 10+ tools through stateful graph execution — planning, branching,
+              recovering.</div>
+            <div class="exp-tags">
+              <span>LangGraph</span><span>Tool Orchestration</span><span>State Machines</span><span>Recovery
+                Logic</span>
+            </div>
+            <p class="exp-desc">
+              Stateful agent system coordinating ten-plus specialized tools across planner, executor, and validator
+              nodes. Built with explicit state transitions and fallback edges so the agent recovers from tool failures
+              gracefully instead of derailing. Productionized as part of my current work at Mavericks.
+            </p>
+          </div>
+          <div class="exp-metrics-grid three">
+            <div class="exp-metric">
+              <div class="lbl">tools wired</div>
+              <div class="val accent">10+</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,20 20,15 40,12 60,9 80,6 100,3" fill="none" stroke="#5cc8ff" stroke-width="1" />
+                </svg></div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">graph nodes</div>
+              <div class="val">multi-stage</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,18 25,14 50,11 75,7 100,4" fill="none" stroke="#b8ff5c" stroke-width="1" />
+                </svg></div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">failure recovery</div>
+              <div class="val">built-in</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,15 20,12 40,14 60,10 80,11 100,7" fill="none" stroke="#ff8a4c" stroke-width="1" />
+                </svg></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- EXP 007 — BD Automation Engine -->
+        <article class="exp-card" data-cat="mlops">
+          <div class="exp-arrow">↗</div>
+          <div class="exp-head">
+            <span class="exp-id">exp_007 · bd-automation</span>
+            <span class="exp-status shipped">internal · live</span>
+          </div>
+          <div class="exp-body">
+            <span class="exp-category cat-mlops"><span class="marker"></span>MLOps & Automation</span>
+            <h3 class="exp-title">Business Development Automation Engine</h3>
+            <div class="exp-hook">An LLM-powered BD team that finds prospects, drafts proposals, and applies — at
+              machine speed.</div>
+            <div class="exp-tags">
+              <span>LLM Tool-Calling</span><span>Pipeline Automation</span><span>Internal Tooling</span><span>Lead
+                Gen</span>
+            </div>
+            <p class="exp-desc">
+              Internal system that replaces manual BD work: discovers relevant client opportunities, tailors application
+              content per posting, and submits at scale. Built around tool-calling LLMs with carefully scoped
+              permissions so the system stays controllable while still moving faster than any human team could.
+            </p>
+          </div>
+          <div class="exp-metrics-grid three">
+            <div class="exp-metric">
+              <div class="lbl">workflow type</div>
+              <div class="val accent">end-to-end</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,20 20,15 40,12 60,8 80,5 100,3" fill="none" stroke="#ff5c8a" stroke-width="1" />
+                </svg></div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">manual effort</div>
+              <div class="val">→ minimal</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,5 25,8 50,12 75,16 100,20" fill="none" stroke="#b8ff5c" stroke-width="1" />
+                </svg></div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">deployment</div>
+              <div class="val">production</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,18 25,14 50,11 75,8 100,5" fill="none" stroke="#5cc8ff" stroke-width="1" />
+                </svg></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- EXP 008 — Spine Diagnostics CV (AutoXR generic) -->
+        <article class="exp-card" data-cat="cv">
+          <div class="exp-arrow">↗</div>
+          <div class="exp-head">
+            <span class="exp-id">exp_008 · spine-cv</span>
+            <span class="exp-status shipped">shipped</span>
+          </div>
+          <div class="exp-body">
+            <span class="exp-category cat-cv"><span class="marker"></span>Computer Vision · Medical</span>
+            <h3 class="exp-title">Automated Spine Diagnostics from Radiographs</h3>
+            <div class="exp-hook">Replacing manual angle measurements on spinal X-rays with a fully automated CV
+              pipeline.</div>
             <div class="exp-tags">
               <span>YOLOv8</span><span>Medical Imaging</span><span>3DSlicer</span><span>PyTorch</span>
             </div>
             <p class="exp-desc">
-              End-to-end CV system that detects anatomical landmarks across cervical, thoracic, lumbar, sacrum, and
-              femur regions on radiographs, then computes Cobb angle, lordosis, and pelvic tilt automatically. Trained
-              on high-precision 3DSlicer-annotated segmentation data.
+              End-to-end CV system for a medical imaging product: detects anatomical landmarks across cervical,
+              thoracic, lumbar, sacrum, and femur regions on radiographs, then computes Cobb angle, lordosis, and pelvic
+              tilt automatically. Trained on high-precision 3DSlicer-annotated segmentation data for clinical
+              reliability.
             </p>
           </div>
-          <div class="exp-metrics-grid">
+          <div class="exp-metrics-grid three">
             <div class="exp-metric">
-              <div class="lbl">regions analyzed</div>
+              <div class="lbl">regions</div>
               <div class="val accent">5</div>
-              <div class="exp-sparkline">
-                <svg viewBox="0 0 100 24" preserveAspectRatio="none">
-                  <polyline points="0,20 20,15 40,12 60,10 80,7 100,5" fill="none" stroke="#b8ff5c" stroke-width="1" />
-                </svg>
-              </div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,20 20,15 40,12 60,10 80,7 100,5" fill="none" stroke="#ff8a4c" stroke-width="1" />
+                </svg></div>
             </div>
             <div class="exp-metric">
-              <div class="lbl">angles computed</div>
-              <div class="val">3</div>
-              <div class="exp-sparkline">
-                <svg viewBox="0 0 100 24" preserveAspectRatio="none">
+              <div class="lbl">angles</div>
+              <div class="val">3 clinical</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
                   <polyline points="0,18 25,14 50,11 75,9 100,6" fill="none" stroke="#5cc8ff" stroke-width="1" />
-                </svg>
-              </div>
+                </svg></div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">throughput Δ</div>
+              <div class="val">manual → auto</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,4 25,7 50,11 75,15 100,19" fill="none" stroke="#b8ff5c" stroke-width="1" />
+                </svg></div>
             </div>
           </div>
         </article>
 
-        <!-- EXP 3 -->
-        <article class="exp-card">
+        <!-- EXP 009 — Hybrid Document Parsing -->
+        <article class="exp-card" data-cat="genai">
           <div class="exp-arrow">↗</div>
           <div class="exp-head">
-            <span class="exp-id">exp_003 · doc-parse</span>
+            <span class="exp-id">exp_009 · doc-parse</span>
             <span class="exp-status">deployed</span>
           </div>
           <div class="exp-body">
+            <span class="exp-category cat-genai"><span class="marker"></span>GenAI & RAG · Document AI</span>
             <h3 class="exp-title">Hybrid Document Parsing Pipeline</h3>
+            <div class="exp-hook">For the documents OCR couldn't crack — a routed vision+text pipeline at a tuned cost
+              profile.</div>
             <div class="exp-tags">
               <span>AWS Bedrock</span><span>Titan</span><span>Nova Pro</span><span>Vision+Text</span>
             </div>
             <p class="exp-desc">
-              Cost-efficient ingestion system for unstructured documents that standard OCR couldn't touch. Vision + text
-              models routed intelligently based on content type, with monitoring and logging baked in for production
-              deployment. Cut API latency by 30% over the baseline architecture.
+              Cost-efficient ingestion pipeline for unstructured documents that standard OCR couldn't touch. Vision +
+              text models routed intelligently based on content type, with monitoring and logging baked in for real
+              production deployment. Cut API latency by 30% over the baseline architecture.
             </p>
           </div>
-          <div class="exp-metrics-grid">
+          <div class="exp-metrics-grid three">
             <div class="exp-metric">
               <div class="lbl">latency Δ</div>
               <div class="val accent">−30%</div>
-              <div class="exp-sparkline">
-                <svg viewBox="0 0 100 24" preserveAspectRatio="none">
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
                   <polyline points="0,5 15,8 30,9 45,12 60,14 75,17 90,19 100,20" fill="none" stroke="#b8ff5c"
                     stroke-width="1" />
-                </svg>
-              </div>
+                </svg></div>
             </div>
             <div class="exp-metric">
               <div class="lbl">cost profile</div>
-              <div class="val">hybrid</div>
-              <div class="exp-sparkline">
-                <svg viewBox="0 0 100 24" preserveAspectRatio="none">
+              <div class="val">hybrid-routed</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
                   <polyline points="0,10 20,12 40,8 60,11 80,7 100,9" fill="none" stroke="#ff8a4c" stroke-width="1" />
-                </svg>
-              </div>
+                </svg></div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">scope</div>
+              <div class="val">OCR-resistant</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,18 25,13 50,15 75,10 100,7" fill="none" stroke="#5cc8ff" stroke-width="1" />
+                </svg></div>
             </div>
           </div>
         </article>
 
-        <!-- EXP 4 -->
-        <article class="exp-card">
+        <!-- EXP 010 — Brain Tumor Segmentation -->
+        <article class="exp-card" data-cat="cv">
           <div class="exp-arrow">↗</div>
           <div class="exp-head">
-            <span class="exp-id">exp_004 · brats-unet</span>
+            <span class="exp-id">exp_010 · brats-unet</span>
             <span class="exp-status research">research</span>
           </div>
           <div class="exp-body">
-            <h3 class="exp-title">Hybrid 3D U-Net — Brain Tumor Seg.</h3>
+            <span class="exp-category cat-cv"><span class="marker"></span>Computer Vision · Research</span>
+            <h3 class="exp-title">Hybrid 3D U-Net — Brain Tumor Segmentation</h3>
+            <div class="exp-hook">Rethinking encoder-decoder feature fusion — and beating the baseline by 0.20 IoU.
+            </div>
             <div class="exp-tags">
               <span>PyTorch</span><span>BraTS'20</span><span>Volumetric</span><span>Research</span>
             </div>
             <p class="exp-desc">
               Novel hybrid U-Net architecture for volumetric brain MRI segmentation, developed as a capstone research
-              project. Outperformed the baseline within the same training cycle by rethinking the feature-fusion
-              strategy across encoder-decoder paths.
+              project. Outperformed the baseline within the same training cycle by restructuring the feature-fusion
+              strategy across encoder-decoder paths, with careful attention to multi-scale context preservation.
             </p>
           </div>
-          <div class="exp-metrics-grid">
+          <div class="exp-metrics-grid three">
             <div class="exp-metric">
               <div class="lbl">mean IoU</div>
               <div class="val accent">0.79</div>
-              <div class="exp-sparkline">
-                <svg viewBox="0 0 100 24" preserveAspectRatio="none">
-                  <polyline points="0,18 15,15 30,12 45,10 60,8 75,6 90,4 100,3" fill="none" stroke="#b8ff5c"
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,18 15,15 30,12 45,10 60,8 75,6 90,4 100,3" fill="none" stroke="#ff8a4c"
                     stroke-width="1" />
-                </svg>
-              </div>
+                </svg></div>
             </div>
             <div class="exp-metric">
               <div class="lbl">vs baseline</div>
               <div class="val">+0.20</div>
-              <div class="exp-sparkline">
-                <svg viewBox="0 0 100 24" preserveAspectRatio="none">
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
                   <polyline points="0,20 15,17 30,14 45,12 60,9 75,7 90,5 100,4" fill="none" stroke="#5cc8ff"
                     stroke-width="1" />
-                </svg>
-              </div>
+                </svg></div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">benchmark</div>
+              <div class="val">BraTS'20</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,15 25,12 50,9 75,7 100,5" fill="none" stroke="#b8ff5c" stroke-width="1" />
+                </svg></div>
             </div>
           </div>
         </article>
@@ -1967,7 +2403,8 @@
       <a href="mailto:shadwaqar28@gmail.com" class="contact-email">shadwaqar28@gmail.com</a>
       <div class="socials">
         <a href="https://github.com/WaqarMakki" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/muhammad-waqar-makki-651a171b7/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://www.linkedin.com/in/muhammad-waqar-makki-651a171b7/" target="_blank" rel="noopener">LinkedIn
+          ↗</a>
       </div>
     </section>
 
@@ -2237,6 +2674,34 @@
         lat.textContent = l;
         f1.textContent = f.toFixed(2);
       }, 1500);
+    })();
+
+    // === WORK CATEGORY FILTER ===
+    (function workFilter() {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('#work-grid .exp-card');
+      if (!buttons.length) return;
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.cat;
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          cards.forEach(card => {
+            const match = cat === 'all' || card.dataset.cat === cat;
+            if (match) {
+              card.classList.remove('hidden');
+              card.classList.remove('fade-in');
+              // force reflow then re-add for animation
+              void card.offsetWidth;
+              card.classList.add('fade-in');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
     })();
 
     // === MOUSE PARALLAX ON DASHBOARD (desktop only) ===

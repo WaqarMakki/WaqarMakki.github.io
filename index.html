@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Muhammad Waqar Makki — Lead ML Engineer · GenAI · Computer Vision</title>
+<meta name="description" content="Lead ML Engineer specializing in production GenAI, RAG architectures, agentic AI, and computer vision. 6+ years building scalable AI systems for global clients." />
+<meta property="og:title" content="Muhammad Waqar Makki — Lead ML Engineer" />
+<meta property="og:description" content="Production GenAI · RAG · Agentic AI · Computer Vision · MLOps" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-elev: #111111;
+    --border: #1f1f1f;
+    --border-soft: #161616;
+    --fg: #e8e8e3;
+    --fg-dim: #8a8a82;
+    --fg-faint: #4a4a45;
+    --accent: #b8ff5c;
+    --accent-warm: #ff8a4c;
+    --serif: 'Fraunces', Georgia, serif;
+    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(184, 255, 92, 0.04) 0%, transparent 40%),
+      radial-gradient(circle at 85% 60%, rgba(255, 138, 76, 0.03) 0%, transparent 40%);
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(20px);
+    background: rgba(10, 10, 10, 0.6);
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    color: var(--fg-dim);
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    color: var(--fg-dim);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a:hover { color: var(--fg); }
+  .nav-links a::before {
+    content: '— ';
+    color: var(--fg-faint);
+  }
+
+  /* Container */
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 0 4rem;
+    position: relative;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    width: 100%;
+  }
+
+  .hero-meta {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--fg-faint);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .hero-meta::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--fg-faint);
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(3rem, 6.5vw, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    margin-bottom: 2rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .hero-tagline {
+    font-size: 1rem;
+    color: var(--fg-dim);
+    margin-bottom: 3rem;
+    max-width: 480px;
+    line-height: 1.7;
+  }
+  .hero-tagline strong {
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    color: var(--fg);
+    background: transparent;
+    transition: all 0.25s ease;
+    cursor: pointer;
+  }
+  .btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .btn .arrow { transition: transform 0.25s; }
+  .btn:hover .arrow { transform: translateX(3px); }
+
+  /* Hero right: terminal block */
+  .hero-aside {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    padding: 1.5rem;
+    font-size: 0.78rem;
+    position: relative;
+  }
+  .hero-aside::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 14px; height: 14px;
+    border-top: 2px solid var(--accent);
+    border-left: 2px solid var(--accent);
+  }
+  .hero-aside::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; right: -1px;
+    width: 14px; height: 14px;
+    border-bottom: 2px solid var(--accent);
+    border-right: 2px solid var(--accent);
+  }
+  .terminal-header {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-soft);
+    margin-bottom: 1.25rem;
+    color: var(--fg-faint);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .terminal-line {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+    color: var(--fg-dim);
+  }
+  .terminal-line .prompt { color: var(--accent); }
+  .terminal-line .val { color: var(--fg); }
+  .terminal-line .comment { color: var(--fg-faint); font-style: italic; }
+  .cursor-blink {
+    display: inline-block;
+    width: 8px; height: 14px;
+    background: var(--accent);
+    vertical-align: middle;
+    animation: blink 1s steps(2) infinite;
+    margin-left: 4px;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Section base */
+  section { padding: 7rem 0; position: relative; }
+
+  .section-label {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 4rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+  }
+  .section-label .num {
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .section-label .title {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--fg);
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    margin-left: 1rem;
+  }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+  }
+  .about-sidebar {
+    font-size: 0.78rem;
+    color: var(--fg-dim);
+  }
+  .about-sidebar dt {
+    color: var(--fg-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.7rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.4rem;
+  }
+  .about-sidebar dt:first-child { margin-top: 0; }
+  .about-sidebar dd { color: var(--fg); }
+
+  .about-body p {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    color: var(--fg);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+  .about-body p em {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .about-body p:last-child { font-size: 1rem; color: var(--fg-dim); font-family: var(--mono); line-height: 1.7; }
+
+  /* Experience */
+  .timeline {
+    position: relative;
+  }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--border-soft);
+    position: relative;
+    transition: padding-left 0.3s;
+  }
+  .timeline-item:last-child { border-bottom: 1px solid var(--border-soft); }
+  .timeline-item:hover {
+    background: linear-gradient(90deg, rgba(184, 255, 92, 0.02), transparent);
+  }
+
+  .timeline-date {
+    font-size: 0.78rem;
+    color: var(--fg-faint);
+    letter-spacing: 0.05em;
+  }
+  .timeline-date .current {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+    font-weight: 500;
+  }
+
+  .timeline-role {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+  .timeline-company {
+    font-size: 0.85rem;
+    color: var(--fg-dim);
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.02em;
+  }
+  .timeline-company .loc { color: var(--fg-faint); }
+  .timeline-desc {
+    color: var(--fg-dim);
+    font-size: 0.88rem;
+    line-height: 1.75;
+    max-width: 620px;
+  }
+  .timeline-tags {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tag {
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    font-size: 0.7rem;
+    color: var(--fg-dim);
+    letter-spacing: 0.05em;
+  }
+
+  /* Work / Case studies */
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border-soft);
+    border: 1px solid var(--border-soft);
+  }
+  .work-card {
+    background: var(--bg);
+    padding: 2.5rem;
+    transition: background 0.3s;
+    cursor: default;
+    position: relative;
+  }
+  .work-card:hover { background: var(--bg-elev); }
+  .work-card:hover .work-arrow { color: var(--accent); transform: translate(2px, -2px); }
+
+  .work-num {
+    font-size: 0.7rem;
+    color: var(--fg-faint);
+    letter-spacing: 0.2em;
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .work-arrow {
+    color: var(--fg-faint);
+    transition: all 0.3s;
+    font-size: 1.2rem;
+  }
+  .work-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.6rem;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+  .work-meta {
+    color: var(--accent);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+  .work-desc {
+    color: var(--fg-dim);
+    font-size: 0.85rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .work-metric {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px dashed var(--border);
+  }
+  .work-metric .num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--accent);
+    font-weight: 400;
+  }
+  .work-metric .label {
+    font-size: 0.75rem;
+    color: var(--fg-dim);
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+  }
+
+  /* Stack */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .stack-cat {
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    background: var(--bg-elev);
+  }
+  .stack-cat h4 {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .stack-cat h4 .dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--accent);
+    margin-right: 0.5rem;
+    vertical-align: middle;
+  }
+  .stack-cat ul { list-style: none; }
+  .stack-cat li {
+    font-size: 0.82rem;
+    color: var(--fg);
+    padding: 0.3rem 0;
+    border-bottom: 1px dashed var(--border-soft);
+  }
+  .stack-cat li:last-child { border: none; }
+
+  /* Freelance */
+  .freelance {
+    border: 1px solid var(--border);
+    padding: 3rem;
+    background: var(--bg-elev);
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .freelance::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(184, 255, 92, 0.08), transparent 70%);
+    pointer-events: none;
+  }
+  .freelance h3 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: 2.25rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+  .freelance h3 em { color: var(--accent); font-style: italic; }
+  .freelance p {
+    color: var(--fg-dim);
+    line-height: 1.7;
+    font-size: 0.9rem;
+  }
+  .freelance-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .stat {
+    border-left: 2px solid var(--accent);
+    padding-left: 1rem;
+  }
+  .stat .num {
+    font-family: var(--serif);
+    font-size: 2.25rem;
+    color: var(--fg);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .stat .label {
+    font-size: 0.72rem;
+    color: var(--fg-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  /* Contact / CTA */
+  .contact {
+    text-align: center;
+    padding: 8rem 0;
+    border-top: 1px solid var(--border-soft);
+  }
+  .contact-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+  }
+  .contact h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin-bottom: 1rem;
+  }
+  .contact h2 em { font-style: italic; color: var(--accent); }
+  .contact p {
+    color: var(--fg-dim);
+    max-width: 480px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+  }
+  .contact-email {
+    font-family: var(--serif);
+    font-size: 1.75rem;
+    font-style: italic;
+    color: var(--fg);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.25rem;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .contact-email:hover { border-color: var(--accent); color: var(--accent); }
+
+  .socials {
+    margin-top: 3rem;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .socials a {
+    color: var(--fg-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .socials a:hover { color: var(--accent); }
+
+  /* Footer */
+  footer {
+    padding: 2rem 2.5rem;
+    border-top: 1px solid var(--border-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.7rem;
+    color: var(--fg-faint);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .container { padding: 0 1.5rem; }
+    .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .timeline-item { grid-template-columns: 1fr; gap: 1rem; }
+    .work-grid { grid-template-columns: 1fr; }
+    .freelance { grid-template-columns: 1fr; padding: 2rem; }
+    .about-body p { font-size: 1.2rem; }
+    section { padding: 5rem 0; }
+    footer { flex-direction: column; gap: 1rem; padding: 1.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">M.W.M <span>●</span></div>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#stack">Stack</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-meta">Lahore · Pakistan · GMT+5</div>
+        <h1>
+          Muhammad<br />
+          Waqar <em>Makki.</em>
+        </h1>
+        <p class="hero-tagline">
+          <strong>Lead Machine Learning Engineer</strong> shipping production GenAI, agentic systems, and computer vision. Six years translating research into systems that hold up under load.
+        </p>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">
+            View Work <span class="arrow">→</span>
+          </a>
+          <a href="#contact" class="btn">
+            Get in touch <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-aside">
+        <div class="terminal-header">
+          <span>~/status.log</span>
+          <span>● live</span>
+        </div>
+        <div class="terminal-line">
+          <span class="prompt">role &gt;</span>
+          <span class="val">Lead ML Engineer</span>
+        </div>
+        <div class="terminal-line">
+          <span class="prompt">at &gt;&nbsp;&nbsp;</span>
+          <span class="val">Mavericks</span>
+          <span class="comment">// leading 15</span>
+        </div>
+        <div class="terminal-line">
+          <span class="prompt">focus &gt;</span>
+          <span class="val">Agentic AI · GenAI · CV</span>
+        </div>
+        <div class="terminal-line">
+          <span class="prompt">stack &gt;</span>
+          <span class="val">LangGraph · AWS Bedrock · YOLOv8</span>
+        </div>
+        <div class="terminal-line">
+          <span class="prompt">avail &gt;</span>
+          <span class="val">freelance · consulting</span>
+        </div>
+        <div class="terminal-line" style="margin-top: 1rem;">
+          <span class="prompt">_</span>
+          <span class="cursor-blink"></span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">
+      <span class="num">01</span>
+      <span class="title">About</span>
+    </div>
+    <div class="about-grid reveal">
+      <div class="about-sidebar">
+        <dl>
+          <dt>Based in</dt>
+          <dd>Lahore, Pakistan</dd>
+          <dt>Languages</dt>
+          <dd>English (C1), Urdu</dd>
+          <dt>Education</dt>
+          <dd>BS Computer Science<br/>University of Central Punjab<br/>GPA 3.55 · Merit Scholar</dd>
+          <dt>Freelance since</dt>
+          <dd>2019</dd>
+        </dl>
+      </div>
+      <div class="about-body">
+        <p>
+          I build <em>AI systems that ship.</em> Not prototypes that demo well — the kind that handle real traffic, real users, real edge cases.
+        </p>
+        <p>
+          Currently leading a 15-person team at Mavericks on agentic AI with LangGraph, internal automation tooling, computer vision, and forecasting. Previously productionized RAG and document-parsing pipelines at Nix Tech in Budapest, and before that engineered medical imaging systems and domain-specific LLMs at Nextbridge. Six years in, with three of them on the deep end of GenAI as the field grew up.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK / SELECTED CASE STUDIES -->
+  <section id="work">
+    <div class="section-label">
+      <span class="num">02</span>
+      <span class="title">Selected Work</span>
+    </div>
+
+    <div class="work-grid reveal">
+
+      <article class="work-card">
+        <div class="work-num">
+          <span>CASE / 001</span>
+          <span class="work-arrow">↗</span>
+        </div>
+        <h3 class="work-title">Intelligent Talent Matching Engine</h3>
+        <div class="work-meta">RAG · Llama 3 70B · AWS Bedrock</div>
+        <p class="work-desc">
+          Multi-stage RAG recruitment system that replaced manual candidate screening for an HR platform. Metadata-rich embeddings, hierarchical vector indexes, dual-pass scoring logic, and automated risk detection — built to reason over thousands of CVs with traceable matches.
+        </p>
+        <div class="work-metric">
+          <span class="num">+22%</span>
+          <span class="label">retrieval precision via<br/>iterative RAGAS benchmarking</span>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <div class="work-num">
+          <span>CASE / 002</span>
+          <span class="work-arrow">↗</span>
+        </div>
+        <h3 class="work-title">AutoXR — Automated Spinal Analysis</h3>
+        <div class="work-meta">Computer Vision · YOLOv8 · Medical Imaging</div>
+        <p class="work-desc">
+          End-to-end vision system that detects anatomical landmarks across cervical, thoracic, lumbar, sacrum, and femur regions on radiographs, then computes Cobb angle, lordosis, and pelvic tilt automatically. Built with 3DSlicer-annotated segmentation data for production-grade precision.
+        </p>
+        <div class="work-metric">
+          <span class="num">5</span>
+          <span class="label">spinal regions analyzed<br/>in a single pipeline</span>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <div class="work-num">
+          <span>CASE / 003</span>
+          <span class="work-arrow">↗</span>
+        </div>
+        <h3 class="work-title">Hybrid Document Parsing Pipeline</h3>
+        <div class="work-meta">AWS Bedrock · Titan · Nova Pro</div>
+        <p class="work-desc">
+          Cost-efficient ingestion system for unstructured documents that standard OCR couldn't touch. Vision + text models routed intelligently based on content type, with monitoring and logging baked in for a real production deployment. Cut API latency by 30% over the baseline architecture.
+        </p>
+        <div class="work-metric">
+          <span class="num">−30%</span>
+          <span class="label">inference latency<br/>through pipeline optimization</span>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <div class="work-num">
+          <span>CASE / 004</span>
+          <span class="work-arrow">↗</span>
+        </div>
+        <h3 class="work-title">Hybrid 3D U-Net — Brain Tumor Segmentation</h3>
+        <div class="work-meta">PyTorch · BraTS'20 · Research</div>
+        <p class="work-desc">
+          Novel hybrid U-Net architecture for volumetric brain MRI segmentation, developed as a capstone research project. Outperformed the baseline within the same training cycle by rethinking the feature-fusion strategy across encoder-decoder paths.
+        </p>
+        <div class="work-metric">
+          <span class="num">0.79</span>
+          <span class="label">mean IoU<br/>(up from 0.59 baseline)</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-label">
+      <span class="num">03</span>
+      <span class="title">Experience</span>
+    </div>
+
+    <div class="timeline reveal">
+
+      <div class="timeline-item">
+        <div class="timeline-date">
+          Mar 2026 — Present
+          <div><span class="current">● Current</span></div>
+        </div>
+        <div>
+          <h3 class="timeline-role">Lead Machine Learning Engineer</h3>
+          <div class="timeline-company">Mavericks <span class="loc">— Pakistan</span></div>
+          <p class="timeline-desc">
+            Leading a 15-person team across GenAI, computer vision, forecasting, and AI automation. Architecting agentic AI solutions on LangGraph and shipping internal BD-automation tooling. Setting technical direction, reviewing solution architectures, and translating ambiguous business problems into deliverable systems.
+          </p>
+          <div class="timeline-tags">
+            <span class="tag">LangGraph</span>
+            <span class="tag">Agentic AI</span>
+            <span class="tag">Team Leadership</span>
+            <span class="tag">Solution Design</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Aug 2025 — Feb 2026</div>
+        <div>
+          <h3 class="timeline-role">Machine Learning Engineer <em style="font-family: var(--mono); font-style: normal; color: var(--fg-faint); font-size: 0.7em;">(GenAI Focus)</em></h3>
+          <div class="timeline-company">Nix Tech Kft. <span class="loc">— Budapest, Hungary</span></div>
+          <p class="timeline-desc">
+            Productionized end-to-end LLM and document-parsing systems. Built scalable AWS inference pipelines with Bedrock, Lambda, and PGVector. Led RAG prototyping and evaluation (RAGAS), engineered the talent matching engine, and shipped an autonomous support ecosystem integrating Twilio and Jira — cutting ticket response times from hours to seconds.
+          </p>
+          <div class="timeline-tags">
+            <span class="tag">AWS Bedrock</span>
+            <span class="tag">RAG</span>
+            <span class="tag">Llama 3</span>
+            <span class="tag">PGVector</span>
+            <span class="tag">MLOps</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Sep 2022 — Jul 2025</div>
+        <div>
+          <h3 class="timeline-role">Applied Machine Learning Engineer</h3>
+          <div class="timeline-company">Nextbridge Ltd. <span class="loc">— Lahore, Pakistan</span></div>
+          <p class="timeline-desc">
+            Built AutoXR medical CV, BreakUpAI (fine-tuned Llama 2 for California legal contexts), ModCityAI (RAG grounded in localized data), and GeminiTwinAI (personalized LLM clones). Designed agentic GPT-4 workflows with web search and image generation, and a hybrid document-parsing pipeline on Bedrock for unstructured documents OCR couldn't handle.
+          </p>
+          <div class="timeline-tags">
+            <span class="tag">YOLOv8</span>
+            <span class="tag">Llama 2 Fine-tuning</span>
+            <span class="tag">GPT-4 Agents</span>
+            <span class="tag">3DSlicer</span>
+            <span class="tag">Medical Imaging</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">2019 — Present</div>
+        <div>
+          <h3 class="timeline-role">Freelance ML Engineer & Data Scientist</h3>
+          <div class="timeline-company">Upwork · Fiverr <span class="loc">— Remote, Global Clients</span></div>
+          <p class="timeline-desc">
+            Six years of independent client work — starting on Fiverr in 2019, expanding to Upwork in 2023 with larger, more technical engagements. Specializing in GenAI integrations, RAG systems, custom ML pipelines, and computer vision MVPs for startups and product teams worldwide.
+          </p>
+          <div class="timeline-tags">
+            <span class="tag">Upwork</span>
+            <span class="tag">Fiverr</span>
+            <span class="tag">Long-form client engagements</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <div class="section-label">
+      <span class="num">04</span>
+      <span class="title">Stack</span>
+    </div>
+
+    <div class="stack-grid reveal">
+      <div class="stack-cat">
+        <h4><span class="dot"></span>AI / GenAI</h4>
+        <ul>
+          <li>LangChain · LangGraph</li>
+          <li>RAGAS · Hugging Face</li>
+          <li>Llama 2/3 Fine-tuning</li>
+          <li>RAG Architectures</li>
+          <li>YOLOv8 · 3DSlicer</li>
+          <li>Agentic Workflows</li>
+        </ul>
+      </div>
+      <div class="stack-cat">
+        <h4><span class="dot"></span>Cloud & MLOps</h4>
+        <ul>
+          <li>AWS Bedrock</li>
+          <li>SageMaker · Lambda · S3</li>
+          <li>Docker · CI/CD</li>
+          <li>n8n · Monitoring</li>
+          <li>Production Pipelines</li>
+        </ul>
+      </div>
+      <div class="stack-cat">
+        <h4><span class="dot"></span>Data & Databases</h4>
+        <ul>
+          <li>PGVector · Pinecone</li>
+          <li>ChromaDB</li>
+          <li>PostgreSQL · NoSQL</li>
+          <li>SQL · Data Pipelines</li>
+        </ul>
+      </div>
+      <div class="stack-cat">
+        <h4><span class="dot"></span>Frameworks & Languages</h4>
+        <ul>
+          <li>PyTorch · TensorFlow</li>
+          <li>FastAPI · Flask · Streamlit</li>
+          <li>Python (Expert)</li>
+          <li>Bash · C/C++ · JavaScript</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREELANCE -->
+  <section id="freelance">
+    <div class="section-label">
+      <span class="num">05</span>
+      <span class="title">For clients</span>
+    </div>
+
+    <div class="freelance reveal">
+      <div>
+        <h3>A long track record of <em>shipping for clients.</em></h3>
+        <p>
+          Active on Upwork and Fiverr — bringing the same production discipline I apply to my full-time work to every engagement. Most engagements start with a 30-minute call to understand the problem before any proposal goes out.
+        </p>
+      </div>
+      <div class="freelance-stats">
+        <div class="stat">
+          <div class="num">6+</div>
+          <div class="label">Years freelancing</div>
+        </div>
+        <div class="stat">
+          <div class="num">3+</div>
+          <div class="label">Years full-time ML / GenAI</div>
+        </div>
+        <div class="stat">
+          <div class="num">15</div>
+          <div class="label">Engineers led at Mavericks</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-tag">● Available for select engagements</div>
+    <h2>Let's build something<br/>that <em>actually ships.</em></h2>
+    <p>
+      Open to freelance, consulting, and contract work in GenAI, RAG, agentic systems, and applied computer vision. Reach out — let's see if it's a fit.
+    </p>
+    <a href="mailto:shadwaqar28@gmail.com" class="contact-email">shadwaqar28@gmail.com</a>
+    <div class="socials">
+      <a href="https://github.com/WaqarMakki" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://linkedin.com/in/muhammad-waqar-makki" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="tel:+923323009715">+92 332 300 9715</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div>© 2026 Muhammad Waqar Makki</div>
+  <div>Built with care · Lahore</div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Subtle parallax on hero terminal cursor focus
+  const aside = document.querySelector('.hero-aside');
+  if (aside && window.matchMedia('(min-width: 900px)').matches) {
+    document.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 6;
+      const y = (e.clientY / window.innerHeight - 0.5) * 6;
+      aside.style.transform = `translate(${x}px, ${y}px)`;
+    });
+  }
+</script>
+
+</body>
+</html>

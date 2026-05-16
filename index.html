@@ -1,1045 +1,2255 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Muhammad Waqar Makki — Lead ML Engineer · GenAI · Computer Vision</title>
-<meta name="description" content="Lead ML Engineer specializing in production GenAI, RAG architectures, agentic AI, and computer vision. 6+ years building scalable AI systems for global clients." />
-<meta property="og:title" content="Muhammad Waqar Makki — Lead ML Engineer" />
-<meta property="og:description" content="Production GenAI · RAG · Agentic AI · Computer Vision · MLOps" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Waqar Makki — Lead ML Engineer · GenAI · Computer Vision</title>
+  <meta name="description"
+    content="Lead ML Engineer specializing in production GenAI, RAG architectures, agentic AI, and computer vision. 6+ years building scalable AI systems for global clients." />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&display=swap"
+    rel="stylesheet" />
 
-<style>
-  :root {
-    --bg: #0a0a0a;
-    --bg-elev: #111111;
-    --border: #1f1f1f;
-    --border-soft: #161616;
-    --fg: #e8e8e3;
-    --fg-dim: #8a8a82;
-    --fg-faint: #4a4a45;
-    --accent: #b8ff5c;
-    --accent-warm: #ff8a4c;
-    --serif: 'Fraunces', Georgia, serif;
-    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-  }
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-elev: #111111;
+      --bg-card: #0f0f0f;
+      --border: #1f1f1f;
+      --border-soft: #161616;
+      --border-bright: #2a2a2a;
+      --fg: #e8e8e3;
+      --fg-dim: #8a8a82;
+      --fg-faint: #4a4a45;
+      --accent: #b8ff5c;
+      --accent-dim: #6b9633;
+      --accent-warm: #ff8a4c;
+      --accent-blue: #5cc8ff;
+      --accent-pink: #ff5c8a;
+      --serif: 'Fraunces', Georgia, serif;
+      --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
-  body {
-    background: var(--bg);
-    color: var(--fg);
-    font-family: var(--mono);
-    font-size: 14px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-    background-image:
-      radial-gradient(circle at 15% 20%, rgba(184, 255, 92, 0.04) 0%, transparent 40%),
-      radial-gradient(circle at 85% 60%, rgba(255, 138, 76, 0.03) 0%, transparent 40%);
-  }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(184, 255, 92, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 85% 60%, rgba(92, 200, 255, 0.025) 0%, transparent 40%);
+    }
 
-  /* Grain overlay */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.4;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.4;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
 
-  /* Nav */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 1.5rem 2.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    backdrop-filter: blur(20px);
-    background: rgba(10, 10, 10, 0.6);
-    border-bottom: 1px solid var(--border-soft);
-  }
+    /* === NAV === */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.25rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(20px);
+      background: rgba(10, 10, 10, 0.7);
+      border-bottom: 1px solid var(--border-soft);
+    }
 
-  .nav-logo {
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.15em;
-    color: var(--fg-dim);
-    text-transform: uppercase;
-  }
-  .nav-logo span { color: var(--accent); }
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      color: var(--fg-dim);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
 
-  .nav-links { display: flex; gap: 2rem; }
-  .nav-links a {
-    color: var(--fg-dim);
-    text-decoration: none;
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-    position: relative;
-  }
-  .nav-links a:hover { color: var(--fg); }
-  .nav-links a::before {
-    content: '— ';
-    color: var(--fg-faint);
-  }
+    .nav-logo .pulse {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+      box-shadow: 0 0 12px var(--accent);
+    }
 
-  /* Container */
-  .container {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 0 2.5rem;
-    position: relative;
-    z-index: 2;
-  }
+    @keyframes pulse {
 
-  /* Hero */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 8rem 0 4rem;
-    position: relative;
-  }
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
 
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-    width: 100%;
-  }
+      50% {
+        opacity: 0.6;
+        transform: scale(1.2);
+      }
+    }
 
-  .hero-meta {
-    font-size: 0.72rem;
-    letter-spacing: 0.2em;
-    color: var(--fg-faint);
-    text-transform: uppercase;
-    margin-bottom: 2rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  .hero-meta::before {
-    content: '';
-    width: 40px; height: 1px;
-    background: var(--fg-faint);
-  }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
 
-  .hero h1 {
-    font-family: var(--serif);
-    font-weight: 300;
-    font-size: clamp(3rem, 6.5vw, 5.5rem);
-    line-height: 0.98;
-    letter-spacing: -0.025em;
-    margin-bottom: 2rem;
-  }
-  .hero h1 em {
-    font-style: italic;
-    color: var(--accent);
-    font-weight: 400;
-  }
+    .nav-links a {
+      color: var(--fg-dim);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
 
-  .hero-tagline {
-    font-size: 1rem;
-    color: var(--fg-dim);
-    margin-bottom: 3rem;
-    max-width: 480px;
-    line-height: 1.7;
-  }
-  .hero-tagline strong {
-    color: var(--fg);
-    font-weight: 500;
-  }
+    .nav-links a:hover {
+      color: var(--accent);
+    }
 
-  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .nav-links a .idx {
+      color: var(--fg-faint);
+      margin-right: 0.4rem;
+    }
 
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.85rem 1.5rem;
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border: 1px solid var(--border);
-    color: var(--fg);
-    background: transparent;
-    transition: all 0.25s ease;
-    cursor: pointer;
-  }
-  .btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    transform: translateY(-1px);
-  }
-  .btn-primary {
-    background: var(--accent);
-    color: var(--bg);
-    border-color: var(--accent);
-  }
-  .btn-primary:hover {
-    background: transparent;
-    color: var(--accent);
-    transform: translateY(-1px);
-  }
-  .btn .arrow { transition: transform 0.25s; }
-  .btn:hover .arrow { transform: translateX(3px); }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2.5rem;
+      position: relative;
+      z-index: 2;
+    }
 
-  /* Hero right: terminal block */
-  .hero-aside {
-    border: 1px solid var(--border);
-    background: var(--bg-elev);
-    padding: 1.5rem;
-    font-size: 0.78rem;
-    position: relative;
-  }
-  .hero-aside::before {
-    content: '';
-    position: absolute;
-    top: -1px; left: -1px;
-    width: 14px; height: 14px;
-    border-top: 2px solid var(--accent);
-    border-left: 2px solid var(--accent);
-  }
-  .hero-aside::after {
-    content: '';
-    position: absolute;
-    bottom: -1px; right: -1px;
-    width: 14px; height: 14px;
-    border-bottom: 2px solid var(--accent);
-    border-right: 2px solid var(--accent);
-  }
-  .terminal-header {
-    display: flex;
-    justify-content: space-between;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--border-soft);
-    margin-bottom: 1.25rem;
-    color: var(--fg-faint);
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-  }
-  .terminal-line {
-    display: flex;
-    gap: 0.75rem;
-    margin-bottom: 0.5rem;
-    color: var(--fg-dim);
-  }
-  .terminal-line .prompt { color: var(--accent); }
-  .terminal-line .val { color: var(--fg); }
-  .terminal-line .comment { color: var(--fg-faint); font-style: italic; }
-  .cursor-blink {
-    display: inline-block;
-    width: 8px; height: 14px;
-    background: var(--accent);
-    vertical-align: middle;
-    animation: blink 1s steps(2) infinite;
-    margin-left: 4px;
-  }
-  @keyframes blink { 50% { opacity: 0; } }
+    /* === HERO === */
+    .hero {
+      min-height: 100vh;
+      padding: 8rem 0 4rem;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
 
-  /* Section base */
-  section { padding: 7rem 0; position: relative; }
+    #neural-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      opacity: 0.55;
+      pointer-events: none;
+    }
 
-  .section-label {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    margin-bottom: 4rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--fg-faint);
-  }
-  .section-label .num {
-    color: var(--accent);
-    font-weight: 500;
-  }
-  .section-label .title {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 1rem;
-    letter-spacing: 0;
-    text-transform: none;
-    color: var(--fg);
-  }
-  .section-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-    margin-left: 1rem;
-  }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+      width: 100%;
+    }
 
-  /* About */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 4rem;
-  }
-  .about-sidebar {
-    font-size: 0.78rem;
-    color: var(--fg-dim);
-  }
-  .about-sidebar dt {
-    color: var(--fg-faint);
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    font-size: 0.7rem;
-    margin-top: 1.5rem;
-    margin-bottom: 0.4rem;
-  }
-  .about-sidebar dt:first-child { margin-top: 0; }
-  .about-sidebar dd { color: var(--fg); }
+    .hero-meta {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--fg-faint);
+      text-transform: uppercase;
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
 
-  .about-body p {
-    font-family: var(--serif);
-    font-weight: 300;
-    font-size: 1.5rem;
-    line-height: 1.5;
-    color: var(--fg);
-    margin-bottom: 1.5rem;
-    letter-spacing: -0.01em;
-  }
-  .about-body p em {
-    color: var(--accent);
-    font-style: italic;
-  }
-  .about-body p:last-child { font-size: 1rem; color: var(--fg-dim); font-family: var(--mono); line-height: 1.7; }
+    .hero-meta::before {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--accent);
+    }
 
-  /* Experience */
-  .timeline {
-    position: relative;
-  }
-  .timeline-item {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 3rem;
-    padding: 2.5rem 0;
-    border-top: 1px solid var(--border-soft);
-    position: relative;
-    transition: padding-left 0.3s;
-  }
-  .timeline-item:last-child { border-bottom: 1px solid var(--border-soft); }
-  .timeline-item:hover {
-    background: linear-gradient(90deg, rgba(184, 255, 92, 0.02), transparent);
-  }
+    .hero-meta .live-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-right: 0.4rem;
+      animation: pulse 1.5s infinite;
+    }
 
-  .timeline-date {
-    font-size: 0.78rem;
-    color: var(--fg-faint);
-    letter-spacing: 0.05em;
-  }
-  .timeline-date .current {
-    display: inline-block;
-    padding: 2px 8px;
-    background: var(--accent);
-    color: var(--bg);
-    font-size: 0.65rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-top: 0.5rem;
-    font-weight: 500;
-  }
+    .hero h1 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(3rem, 6.2vw, 5.5rem);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.5rem;
+    }
 
-  .timeline-role {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 1.75rem;
-    line-height: 1.2;
-    margin-bottom: 0.5rem;
-    letter-spacing: -0.01em;
-  }
-  .timeline-company {
-    font-size: 0.85rem;
-    color: var(--fg-dim);
-    margin-bottom: 1.25rem;
-    letter-spacing: 0.02em;
-  }
-  .timeline-company .loc { color: var(--fg-faint); }
-  .timeline-desc {
-    color: var(--fg-dim);
-    font-size: 0.88rem;
-    line-height: 1.75;
-    max-width: 620px;
-  }
-  .timeline-tags {
-    margin-top: 1.25rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .tag {
-    padding: 4px 10px;
-    border: 1px solid var(--border);
-    font-size: 0.7rem;
-    color: var(--fg-dim);
-    letter-spacing: 0.05em;
-  }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400;
+    }
 
-  /* Work / Case studies */
-  .work-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: var(--border-soft);
-    border: 1px solid var(--border-soft);
-  }
-  .work-card {
-    background: var(--bg);
-    padding: 2.5rem;
-    transition: background 0.3s;
-    cursor: default;
-    position: relative;
-  }
-  .work-card:hover { background: var(--bg-elev); }
-  .work-card:hover .work-arrow { color: var(--accent); transform: translate(2px, -2px); }
+    /* Attention-weight highlights */
+    .att {
+      background: linear-gradient(180deg, transparent 60%, rgba(184, 255, 92, 0.18) 60%);
+      color: var(--fg);
+      padding: 0 2px;
+    }
 
-  .work-num {
-    font-size: 0.7rem;
-    color: var(--fg-faint);
-    letter-spacing: 0.2em;
-    margin-bottom: 1.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .work-arrow {
-    color: var(--fg-faint);
-    transition: all 0.3s;
-    font-size: 1.2rem;
-  }
-  .work-title {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 1.6rem;
-    line-height: 1.2;
-    margin-bottom: 0.5rem;
-    letter-spacing: -0.01em;
-  }
-  .work-meta {
-    color: var(--accent);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 1.25rem;
-  }
-  .work-desc {
-    color: var(--fg-dim);
-    font-size: 0.85rem;
-    line-height: 1.7;
-    margin-bottom: 1.5rem;
-  }
-  .work-metric {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    padding-top: 1.25rem;
-    border-top: 1px dashed var(--border);
-  }
-  .work-metric .num {
-    font-family: var(--serif);
-    font-size: 2rem;
-    color: var(--accent);
-    font-weight: 400;
-  }
-  .work-metric .label {
-    font-size: 0.75rem;
-    color: var(--fg-dim);
-    letter-spacing: 0.05em;
-    line-height: 1.4;
-  }
+    .att-2 {
+      background: linear-gradient(180deg, transparent 60%, rgba(92, 200, 255, 0.18) 60%);
+    }
 
-  /* Stack */
-  .stack-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.5rem;
-  }
-  .stack-cat {
-    border: 1px solid var(--border);
-    padding: 1.5rem;
-    background: var(--bg-elev);
-  }
-  .stack-cat h4 {
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--fg-faint);
-    margin-bottom: 1rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--border-soft);
-  }
-  .stack-cat h4 .dot {
-    display: inline-block;
-    width: 6px; height: 6px;
-    background: var(--accent);
-    margin-right: 0.5rem;
-    vertical-align: middle;
-  }
-  .stack-cat ul { list-style: none; }
-  .stack-cat li {
-    font-size: 0.82rem;
-    color: var(--fg);
-    padding: 0.3rem 0;
-    border-bottom: 1px dashed var(--border-soft);
-  }
-  .stack-cat li:last-child { border: none; }
+    .att-3 {
+      background: linear-gradient(180deg, transparent 60%, rgba(255, 138, 76, 0.18) 60%);
+    }
 
-  /* Freelance */
-  .freelance {
-    border: 1px solid var(--border);
-    padding: 3rem;
-    background: var(--bg-elev);
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 3rem;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .freelance::before {
-    content: '';
-    position: absolute;
-    top: 0; right: 0;
-    width: 200px; height: 200px;
-    background: radial-gradient(circle, rgba(184, 255, 92, 0.08), transparent 70%);
-    pointer-events: none;
-  }
-  .freelance h3 {
-    font-family: var(--serif);
-    font-weight: 300;
-    font-size: 2.25rem;
-    line-height: 1.2;
-    margin-bottom: 1rem;
-    letter-spacing: -0.01em;
-  }
-  .freelance h3 em { color: var(--accent); font-style: italic; }
-  .freelance p {
-    color: var(--fg-dim);
-    line-height: 1.7;
-    font-size: 0.9rem;
-  }
-  .freelance-stats {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-  .stat {
-    border-left: 2px solid var(--accent);
-    padding-left: 1rem;
-  }
-  .stat .num {
-    font-family: var(--serif);
-    font-size: 2.25rem;
-    color: var(--fg);
-    line-height: 1;
-    margin-bottom: 0.25rem;
-  }
-  .stat .label {
-    font-size: 0.72rem;
-    color: var(--fg-dim);
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-  }
+    .hero-tagline {
+      font-size: 1.05rem;
+      color: var(--fg-dim);
+      margin-bottom: 2.5rem;
+      max-width: 520px;
+      line-height: 1.7;
+    }
 
-  /* Contact / CTA */
-  .contact {
-    text-align: center;
-    padding: 8rem 0;
-    border-top: 1px solid var(--border-soft);
-  }
-  .contact-tag {
-    font-size: 0.72rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 2rem;
-  }
-  .contact h2 {
-    font-family: var(--serif);
-    font-weight: 300;
-    font-size: clamp(2.5rem, 6vw, 5rem);
-    line-height: 1.05;
-    letter-spacing: -0.025em;
-    margin-bottom: 1rem;
-  }
-  .contact h2 em { font-style: italic; color: var(--accent); }
-  .contact p {
-    color: var(--fg-dim);
-    max-width: 480px;
-    margin: 0 auto 3rem;
-    line-height: 1.7;
-  }
-  .contact-email {
-    font-family: var(--serif);
-    font-size: 1.75rem;
-    font-style: italic;
-    color: var(--fg);
-    text-decoration: none;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 0.25rem;
-    transition: border-color 0.3s, color 0.3s;
-  }
-  .contact-email:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-tagline strong {
+      color: var(--fg);
+      font-weight: 500;
+    }
 
-  .socials {
-    margin-top: 3rem;
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    font-size: 0.78rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-  }
-  .socials a {
-    color: var(--fg-dim);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .socials a:hover { color: var(--accent); }
+    .hero-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
 
-  /* Footer */
-  footer {
-    padding: 2rem 2.5rem;
-    border-top: 1px solid var(--border-soft);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.7rem;
-    color: var(--fg-faint);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--border-bright);
+      color: var(--fg);
+      background: transparent;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
 
-  /* Reveal animation */
-  .reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-  }
-  .reveal.in {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
 
-  /* Responsive */
-  @media (max-width: 900px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { display: none; }
-    .container { padding: 0 1.5rem; }
-    .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
-    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-    .timeline-item { grid-template-columns: 1fr; gap: 1rem; }
-    .work-grid { grid-template-columns: 1fr; }
-    .freelance { grid-template-columns: 1fr; padding: 2rem; }
-    .about-body p { font-size: 1.2rem; }
-    section { padding: 5rem 0; }
-    footer { flex-direction: column; gap: 1rem; padding: 1.5rem; text-align: center; }
-  }
-</style>
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .btn .arrow {
+      transition: transform 0.25s;
+    }
+
+    .btn:hover .arrow {
+      transform: translateX(3px);
+    }
+
+    /* === ML METRICS DASHBOARD (HERO RIGHT) === */
+    .ml-dash {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ml-dash::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      animation: scan 3s infinite;
+    }
+
+    @keyframes scan {
+      0% {
+        transform: translateX(-100%);
+      }
+
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    .dash-header {
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--fg-faint);
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    .dash-header .run-id {
+      color: var(--accent);
+    }
+
+    .dash-header .status {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .dash-header .status::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 1.2s infinite;
+    }
+
+    .dash-body {
+      padding: 1.25rem;
+    }
+
+    .dash-section-title {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      color: var(--fg-faint);
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .loss-chart {
+      height: 90px;
+      margin-bottom: 1.25rem;
+      border: 1px dashed var(--border);
+      padding: 0.5rem;
+      position: relative;
+      background: rgba(184, 255, 92, 0.02);
+    }
+
+    .loss-chart svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .loss-chart .axis-label {
+      position: absolute;
+      font-size: 0.55rem;
+      color: var(--fg-faint);
+      letter-spacing: 0.1em;
+    }
+
+    .loss-chart .axis-label.y {
+      top: 4px;
+      left: 6px;
+    }
+
+    .loss-chart .axis-label.x {
+      bottom: 4px;
+      right: 6px;
+    }
+
+    .dash-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .dash-metric {
+      border: 1px solid var(--border);
+      padding: 0.7rem;
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    .dash-metric .label {
+      font-size: 0.58rem;
+      letter-spacing: 0.15em;
+      color: var(--fg-faint);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .dash-metric .value {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      color: var(--fg);
+      line-height: 1;
+    }
+
+    .dash-metric .value.green {
+      color: var(--accent);
+    }
+
+    .dash-metric .delta {
+      font-size: 0.65rem;
+      color: var(--accent);
+      margin-top: 0.2rem;
+    }
+
+    .dash-log {
+      font-size: 0.7rem;
+      color: var(--fg-dim);
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+    }
+
+    .dash-log .ln {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .dash-log .ts {
+      color: var(--fg-faint);
+    }
+
+    .dash-log .ok {
+      color: var(--accent);
+    }
+
+    /* === SECTIONS === */
+    section {
+      padding: 7rem 0;
+      position: relative;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 4rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--fg-faint);
+    }
+
+    .section-label .num {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .section-label .title {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1rem;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--fg);
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      margin-left: 1rem;
+    }
+
+    /* Code as decoration */
+    .code-bg {
+      position: absolute;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+      user-select: none;
+      line-height: 1.4;
+      white-space: pre;
+      z-index: 0;
+    }
+
+    /* === ABOUT === */
+    #about {
+      position: relative;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .about-sidebar {
+      font-size: 0.78rem;
+      color: var(--fg-dim);
+    }
+
+    .about-sidebar dt {
+      color: var(--fg-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-size: 0.66rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .about-sidebar dt:first-child {
+      margin-top: 0;
+    }
+
+    .about-sidebar dd {
+      color: var(--fg);
+    }
+
+    .about-body p {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: 1.5rem;
+      line-height: 1.5;
+      color: var(--fg);
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .about-body p em {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .about-body p:last-child {
+      font-size: 1rem;
+      color: var(--fg-dim);
+      font-family: var(--mono);
+      line-height: 1.75;
+    }
+
+    /* === WORK / EXPERIMENT CARDS === */
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .exp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .exp-card:hover {
+      border-color: var(--border-bright);
+      transform: translateY(-2px);
+    }
+
+    .exp-card:hover .exp-arrow {
+      color: var(--accent);
+      transform: translate(2px, -2px);
+    }
+
+    .exp-head {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.66rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--fg-faint);
+    }
+
+    .exp-head .exp-id {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .exp-status {
+      padding: 3px 8px;
+      background: rgba(184, 255, 92, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(184, 255, 92, 0.3);
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+    }
+
+    .exp-status.shipped {
+      background: rgba(92, 200, 255, 0.08);
+      color: var(--accent-blue);
+      border-color: rgba(92, 200, 255, 0.25);
+    }
+
+    .exp-status.research {
+      background: rgba(255, 138, 76, 0.08);
+      color: var(--accent-warm);
+      border-color: rgba(255, 138, 76, 0.25);
+    }
+
+    .exp-body {
+      padding: 1.75rem 1.5rem;
+    }
+
+    .exp-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.55rem;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .exp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .exp-tags span {
+      font-size: 0.62rem;
+      color: var(--fg-dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+    }
+
+    .exp-desc {
+      color: var(--fg-dim);
+      font-size: 0.85rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .exp-metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+
+    .exp-metric {
+      padding: 1rem 1.25rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    .exp-metric .lbl {
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      color: var(--fg-faint);
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .exp-metric .val {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      color: var(--fg);
+      line-height: 1;
+    }
+
+    .exp-metric .val.accent {
+      color: var(--accent);
+    }
+
+    .exp-sparkline {
+      height: 24px;
+      margin-top: 0.4rem;
+    }
+
+    .exp-sparkline svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .exp-arrow {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      color: var(--fg-faint);
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    /* === EXPERIENCE TIMELINE === */
+    .timeline {
+      position: relative;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 3rem;
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--border-soft);
+      transition: background 0.3s;
+    }
+
+    .timeline-item:last-child {
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .timeline-item:hover {
+      background: linear-gradient(90deg, rgba(184, 255, 92, 0.02), transparent);
+    }
+
+    .timeline-date {
+      font-size: 0.78rem;
+      color: var(--fg-faint);
+      letter-spacing: 0.05em;
+    }
+
+    .timeline-date .current {
+      display: inline-block;
+      padding: 2px 8px;
+      background: var(--accent);
+      color: var(--bg);
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+      font-weight: 600;
+    }
+
+    .timeline-role {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.75rem;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .timeline-company {
+      font-size: 0.85rem;
+      color: var(--fg-dim);
+      margin-bottom: 1.25rem;
+    }
+
+    .timeline-company .loc {
+      color: var(--fg-faint);
+    }
+
+    .timeline-desc {
+      color: var(--fg-dim);
+      font-size: 0.88rem;
+      line-height: 1.75;
+      max-width: 620px;
+    }
+
+    .timeline-tags {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      font-size: 0.68rem;
+      color: var(--fg-dim);
+      letter-spacing: 0.05em;
+    }
+
+    /* === STACK AS EMBEDDING SCATTER === */
+    .stack-wrap {
+      position: relative;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      padding: 1.5rem;
+    }
+
+    .stack-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      font-size: 0.66rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--fg-faint);
+    }
+
+    .stack-meta .legend {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .stack-meta .legend span {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    #scatter {
+      width: 100%;
+      height: 500px;
+      position: relative;
+      background:
+        linear-gradient(0deg, transparent 49.5%, rgba(255, 255, 255, 0.025) 50%, transparent 50.5%),
+        linear-gradient(90deg, transparent 49.5%, rgba(255, 255, 255, 0.025) 50%, transparent 50.5%);
+      background-size: 50px 50px;
+    }
+
+    .scatter-axis {
+      position: absolute;
+      font-size: 0.6rem;
+      color: var(--fg-faint);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .scatter-axis.x {
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .scatter-axis.y {
+      left: 8px;
+      top: 50%;
+      transform: rotate(-90deg) translateY(-100%);
+      transform-origin: left top;
+    }
+
+    .point {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      cursor: default;
+      transition: all 0.3s;
+    }
+
+    .point .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      transition: all 0.3s;
+      box-shadow: 0 0 0 0 currentColor;
+    }
+
+    .point:hover .dot {
+      transform: scale(1.8);
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.05);
+    }
+
+    .point .lbl {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      white-space: nowrap;
+      font-size: 0.72rem;
+      color: var(--fg-dim);
+      opacity: 0.7;
+      transition: all 0.3s;
+      pointer-events: none;
+    }
+
+    .point:hover .lbl {
+      opacity: 1;
+      color: var(--fg);
+      font-weight: 500;
+    }
+
+    .point.c1 {
+      color: var(--accent);
+    }
+
+    .point.c1 .dot {
+      background: var(--accent);
+    }
+
+    .point.c2 {
+      color: var(--accent-blue);
+    }
+
+    .point.c2 .dot {
+      background: var(--accent-blue);
+    }
+
+    .point.c3 {
+      color: var(--accent-warm);
+    }
+
+    .point.c3 .dot {
+      background: var(--accent-warm);
+    }
+
+    .point.c4 {
+      color: var(--accent-pink);
+    }
+
+    .point.c4 .dot {
+      background: var(--accent-pink);
+    }
+
+    /* === CONFUSION MATRIX === */
+    .confusion-wrap {
+      margin-top: 4rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .confusion-intro h3 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .confusion-intro h3 em {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .confusion-intro p {
+      color: var(--fg-dim);
+      font-size: 0.9rem;
+      line-height: 1.75;
+    }
+
+    .confusion {
+      display: grid;
+      grid-template-columns: 80px 1fr 1fr;
+      grid-template-rows: 40px 1fr 1fr;
+      gap: 4px;
+      font-size: 0.7rem;
+      max-width: 460px;
+      margin-left: auto;
+    }
+
+    .confusion .h-label,
+    .confusion .v-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--fg-faint);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-size: 0.62rem;
+    }
+
+    .confusion .cell {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+      cursor: default;
+      text-align: center;
+      padding: 0.5rem;
+    }
+
+    .confusion .cell:hover {
+      transform: scale(1.02);
+    }
+
+    .confusion .cell .num {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .confusion .cell .lbl {
+      font-size: 0.58rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--fg-faint);
+    }
+
+    .confusion .cell.tp {
+      background: rgba(184, 255, 92, 0.12);
+      border-color: rgba(184, 255, 92, 0.4);
+    }
+
+    .confusion .cell.tp .num {
+      color: var(--accent);
+    }
+
+    .confusion .cell.tn {
+      background: rgba(184, 255, 92, 0.06);
+      border-color: rgba(184, 255, 92, 0.25);
+    }
+
+    .confusion .cell.tn .num {
+      color: var(--accent);
+    }
+
+    .confusion .cell.fp {
+      background: rgba(255, 138, 76, 0.04);
+    }
+
+    .confusion .cell.fp .num {
+      color: var(--fg-dim);
+    }
+
+    .confusion .cell.fn {
+      background: rgba(255, 138, 76, 0.04);
+    }
+
+    .confusion .cell.fn .num {
+      color: var(--fg-dim);
+    }
+
+    /* === FREELANCE === */
+    .freelance {
+      border: 1px solid var(--border);
+      padding: 3rem;
+      background: var(--bg-card);
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .freelance::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(184, 255, 92, 0.08), transparent 70%);
+      pointer-events: none;
+    }
+
+    .freelance h3 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: 2.25rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .freelance h3 em {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .freelance p {
+      color: var(--fg-dim);
+      line-height: 1.7;
+      font-size: 0.9rem;
+    }
+
+    .freelance-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .stat {
+      border-left: 2px solid var(--accent);
+      padding-left: 1rem;
+    }
+
+    .stat .num {
+      font-family: var(--serif);
+      font-size: 2.25rem;
+      color: var(--fg);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat .label {
+      font-size: 0.66rem;
+      color: var(--fg-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    /* === CONTACT === */
+    .contact {
+      text-align: center;
+      padding: 8rem 0 5rem;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .contact-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    .contact-tag::before {
+      content: '●';
+      margin-right: 0.5rem;
+      animation: pulse 1.5s infinite;
+      display: inline-block;
+    }
+
+    .contact h2 {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin-bottom: 1rem;
+    }
+
+    .contact h2 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .contact p {
+      color: var(--fg-dim);
+      max-width: 480px;
+      margin: 0 auto 3rem;
+      line-height: 1.7;
+    }
+
+    .contact-email {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-style: italic;
+      color: var(--fg);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.25rem;
+      transition: all 0.3s;
+    }
+
+    .contact-email:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .socials {
+      margin-top: 3rem;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .socials a {
+      color: var(--fg-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .socials a:hover {
+      color: var(--accent);
+    }
+
+    /* === TRAINING LOG FOOTER === */
+    .training-log {
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      padding: 1.5rem 2.5rem;
+      font-size: 0.7rem;
+      color: var(--fg-dim);
+      font-family: var(--mono);
+      line-height: 1.85;
+    }
+
+    .training-log .log-header {
+      color: var(--fg-faint);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      font-size: 0.62rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .training-log .ln {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .training-log .ts {
+      color: var(--fg-faint);
+    }
+
+    .training-log .ok {
+      color: var(--accent);
+    }
+
+    .training-log .info {
+      color: var(--accent-blue);
+    }
+
+    footer {
+      padding: 1.5rem 2.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.66rem;
+      color: var(--fg-faint);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* === REVEAL === */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 900px) {
+      nav {
+        padding: 1rem 1.25rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .container {
+        padding: 0 1.25rem;
+      }
+
+      .hero {
+        padding: 6rem 0 3rem;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .freelance {
+        grid-template-columns: 1fr;
+        padding: 2rem;
+      }
+
+      .about-body p {
+        font-size: 1.2rem;
+      }
+
+      section {
+        padding: 4.5rem 0;
+      }
+
+      .confusion-wrap {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .confusion {
+        margin: 0 auto;
+      }
+
+      #scatter {
+        height: 400px;
+      }
+
+      .code-bg {
+        display: none;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1.25rem;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<nav>
-  <div class="nav-logo">M.W.M <span>●</span></div>
-  <div class="nav-links">
-    <a href="#work">Work</a>
-    <a href="#experience">Experience</a>
-    <a href="#stack">Stack</a>
-    <a href="#contact">Contact</a>
+  <nav>
+    <div class="nav-logo">M.W.M <span class="pulse"></span></div>
+    <div class="nav-links">
+      <a href="#work"><span class="idx">02</span>Work</a>
+      <a href="#experience"><span class="idx">03</span>Experience</a>
+      <a href="#stack"><span class="idx">04</span>Stack</a>
+      <a href="#contact"><span class="idx">06</span>Contact</a>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <canvas id="neural-canvas"></canvas>
+      <div class="hero-content">
+        <div>
+          <div class="hero-meta"><span class="live-dot"></span>Lahore · Pakistan · GMT+5 · Available</div>
+          <h1>
+            Building <em>AI</em><br />
+            that actually<br />
+            <em>ships.</em>
+          </h1>
+          <p class="hero-tagline">
+            I'm <strong>Muhammad Waqar Makki</strong> — <span class="att">Lead Machine Learning Engineer</span> shipping
+            <span class="att-2">production GenAI</span>, agentic systems, and <span class="att-3">computer
+              vision</span>. Six years translating research into systems that hold up under real load.
+          </p>
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">
+              View Experiments <span class="arrow">→</span>
+            </a>
+            <a href="#contact" class="btn">
+              Start a Project <span class="arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- ML DASHBOARD -->
+        <aside class="ml-dash">
+          <div class="dash-header">
+            <span>run <span class="run-id">portfolio-v2.7</span></span>
+            <span class="status">live</span>
+          </div>
+          <div class="dash-body">
+
+            <div class="dash-section-title">
+              <span>training_loss.png</span>
+              <span id="epoch-counter">epoch 1247</span>
+            </div>
+            <div class="loss-chart">
+              <span class="axis-label y">loss</span>
+              <span class="axis-label x">step →</span>
+              <svg viewBox="0 0 300 80" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="lossGrad" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#b8ff5c" stop-opacity="0.4" />
+                    <stop offset="100%" stop-color="#b8ff5c" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path id="loss-fill" d="" fill="url(#lossGrad)" />
+                <path id="loss-path" d="" fill="none" stroke="#b8ff5c" stroke-width="1.5" />
+                <circle id="loss-head" r="2.5" fill="#b8ff5c" />
+              </svg>
+            </div>
+
+            <div class="dash-metrics">
+              <div class="dash-metric">
+                <div class="label">precision</div>
+                <div class="value green" id="m-prec">0.94</div>
+                <div class="delta">+0.022 ↑</div>
+              </div>
+              <div class="dash-metric">
+                <div class="label">recall</div>
+                <div class="value" id="m-rec">0.89</div>
+                <div class="delta">+0.014 ↑</div>
+              </div>
+              <div class="dash-metric">
+                <div class="label">latency (ms)</div>
+                <div class="value" id="m-lat">142</div>
+                <div class="delta">-30% ↓</div>
+              </div>
+              <div class="dash-metric">
+                <div class="label">f1 score</div>
+                <div class="value green" id="m-f1">0.91</div>
+                <div class="delta">+0.018 ↑</div>
+              </div>
+            </div>
+
+            <div class="dash-log">
+              <div class="ln"><span class="ts">[09:42:11]</span><span class="ok">✓</span><span>checkpoint saved</span>
+              </div>
+              <div class="ln"><span class="ts">[09:42:14]</span><span class="ok">✓</span><span>eval loop
+                  converged</span></div>
+              <div class="ln"><span class="ts">[09:42:18]</span><span
+                  class="ok">→</span><span>ready_for_inference</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="code-bg" style="top: 4rem; right: -2rem; max-width: 360px;">
+        def build_rag_pipeline(docs, llm):
+        embeddings = encoder.encode(docs)
+        index = PGVector.from_documents(
+        docs, embeddings,
+        connection=PG_CONN,
+        )
+        retriever = index.as_retriever(
+        search_type="mmr",
+        search_kwargs={"k": 8, "fetch_k": 32}
+        )
+        return RetrievalQA(
+        llm=llm, retriever=retriever,
+        return_source_documents=True,
+        )
+      </div>
+
+      <div class="section-label">
+        <span class="num">01</span>
+        <span class="title">About</span>
+      </div>
+      <div class="about-grid reveal">
+        <div class="about-sidebar">
+          <dl>
+            <dt>Based in</dt>
+            <dd>Lahore, Pakistan</dd>
+            <dt>Languages</dt>
+            <dd>English (C1), Urdu</dd>
+            <dt>Education</dt>
+            <dd>BS Computer Science<br />University of Central Punjab<br />GPA 3.55 · Merit Scholar</dd>
+            <dt>Freelance since</dt>
+            <dd>2019</dd>
+            <dt>Specialization</dt>
+            <dd>GenAI · RAG · Agentic AI<br />Computer Vision · MLOps</dd>
+          </dl>
+        </div>
+        <div class="about-body">
+          <p>
+            I build <em>AI systems that ship.</em> Not prototypes that demo well — the kind that handle real traffic,
+            real users, and the messy edge cases that only show up in production.
+          </p>
+          <p>
+            Currently leading a 15-person team at Mavericks on agentic AI with LangGraph, internal automation tooling,
+            computer vision, and forecasting. Previously productionized RAG and document-parsing pipelines at Nix Tech
+            in Budapest, and before that engineered medical imaging systems and domain-specific LLMs at Nextbridge. Six
+            years in — three of them on the deep end of GenAI as the field grew up.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK / EXPERIMENTS -->
+    <section id="work">
+      <div class="section-label">
+        <span class="num">02</span>
+        <span class="title">Selected Experiments</span>
+      </div>
+
+      <div class="work-grid reveal">
+
+        <!-- EXP 1 -->
+        <article class="exp-card">
+          <div class="exp-arrow">↗</div>
+          <div class="exp-head">
+            <span class="exp-id">exp_001 · rag-recruit</span>
+            <span class="exp-status">deployed</span>
+          </div>
+          <div class="exp-body">
+            <h3 class="exp-title">Intelligent Talent Matching Engine</h3>
+            <div class="exp-tags">
+              <span>RAG</span><span>Llama 3 70B</span><span>AWS Bedrock</span><span>PGVector</span>
+            </div>
+            <p class="exp-desc">
+              Multi-stage RAG recruitment system that replaced manual candidate screening for an HR platform.
+              Metadata-rich embeddings, hierarchical vector indexes, dual-pass scoring logic, and automated risk
+              detection — built to reason over thousands of CVs with traceable matches.
+            </p>
+          </div>
+          <div class="exp-metrics-grid">
+            <div class="exp-metric">
+              <div class="lbl">retrieval prec.</div>
+              <div class="val accent">+22%</div>
+              <div class="exp-sparkline">
+                <svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,18 15,16 30,13 45,11 60,8 75,6 90,4 100,3" fill="none" stroke="#b8ff5c"
+                    stroke-width="1" />
+                </svg>
+              </div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">eval framework</div>
+              <div class="val">RAGAS</div>
+              <div class="exp-sparkline">
+                <svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,15 15,12 30,14 45,10 60,11 75,8 90,7 100,5" fill="none" stroke="#5cc8ff"
+                    stroke-width="1" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- EXP 2 -->
+        <article class="exp-card">
+          <div class="exp-arrow">↗</div>
+          <div class="exp-head">
+            <span class="exp-id">exp_002 · autoxr-cv</span>
+            <span class="exp-status shipped">shipped</span>
+          </div>
+          <div class="exp-body">
+            <h3 class="exp-title">AutoXR — Automated Spinal Analysis</h3>
+            <div class="exp-tags">
+              <span>YOLOv8</span><span>Medical Imaging</span><span>3DSlicer</span><span>PyTorch</span>
+            </div>
+            <p class="exp-desc">
+              End-to-end CV system that detects anatomical landmarks across cervical, thoracic, lumbar, sacrum, and
+              femur regions on radiographs, then computes Cobb angle, lordosis, and pelvic tilt automatically. Trained
+              on high-precision 3DSlicer-annotated segmentation data.
+            </p>
+          </div>
+          <div class="exp-metrics-grid">
+            <div class="exp-metric">
+              <div class="lbl">regions analyzed</div>
+              <div class="val accent">5</div>
+              <div class="exp-sparkline">
+                <svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,20 20,15 40,12 60,10 80,7 100,5" fill="none" stroke="#b8ff5c" stroke-width="1" />
+                </svg>
+              </div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">angles computed</div>
+              <div class="val">3</div>
+              <div class="exp-sparkline">
+                <svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,18 25,14 50,11 75,9 100,6" fill="none" stroke="#5cc8ff" stroke-width="1" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- EXP 3 -->
+        <article class="exp-card">
+          <div class="exp-arrow">↗</div>
+          <div class="exp-head">
+            <span class="exp-id">exp_003 · doc-parse</span>
+            <span class="exp-status">deployed</span>
+          </div>
+          <div class="exp-body">
+            <h3 class="exp-title">Hybrid Document Parsing Pipeline</h3>
+            <div class="exp-tags">
+              <span>AWS Bedrock</span><span>Titan</span><span>Nova Pro</span><span>Vision+Text</span>
+            </div>
+            <p class="exp-desc">
+              Cost-efficient ingestion system for unstructured documents that standard OCR couldn't touch. Vision + text
+              models routed intelligently based on content type, with monitoring and logging baked in for production
+              deployment. Cut API latency by 30% over the baseline architecture.
+            </p>
+          </div>
+          <div class="exp-metrics-grid">
+            <div class="exp-metric">
+              <div class="lbl">latency Δ</div>
+              <div class="val accent">−30%</div>
+              <div class="exp-sparkline">
+                <svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,5 15,8 30,9 45,12 60,14 75,17 90,19 100,20" fill="none" stroke="#b8ff5c"
+                    stroke-width="1" />
+                </svg>
+              </div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">cost profile</div>
+              <div class="val">hybrid</div>
+              <div class="exp-sparkline">
+                <svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,10 20,12 40,8 60,11 80,7 100,9" fill="none" stroke="#ff8a4c" stroke-width="1" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- EXP 4 -->
+        <article class="exp-card">
+          <div class="exp-arrow">↗</div>
+          <div class="exp-head">
+            <span class="exp-id">exp_004 · brats-unet</span>
+            <span class="exp-status research">research</span>
+          </div>
+          <div class="exp-body">
+            <h3 class="exp-title">Hybrid 3D U-Net — Brain Tumor Seg.</h3>
+            <div class="exp-tags">
+              <span>PyTorch</span><span>BraTS'20</span><span>Volumetric</span><span>Research</span>
+            </div>
+            <p class="exp-desc">
+              Novel hybrid U-Net architecture for volumetric brain MRI segmentation, developed as a capstone research
+              project. Outperformed the baseline within the same training cycle by rethinking the feature-fusion
+              strategy across encoder-decoder paths.
+            </p>
+          </div>
+          <div class="exp-metrics-grid">
+            <div class="exp-metric">
+              <div class="lbl">mean IoU</div>
+              <div class="val accent">0.79</div>
+              <div class="exp-sparkline">
+                <svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,18 15,15 30,12 45,10 60,8 75,6 90,4 100,3" fill="none" stroke="#b8ff5c"
+                    stroke-width="1" />
+                </svg>
+              </div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">vs baseline</div>
+              <div class="val">+0.20</div>
+              <div class="exp-sparkline">
+                <svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,20 15,17 30,14 45,12 60,9 75,7 90,5 100,4" fill="none" stroke="#5cc8ff"
+                    stroke-width="1" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- CONFUSION MATRIX -->
+      <div class="confusion-wrap reveal">
+        <div class="confusion-intro">
+          <h3>How I think about <em>shipping ML.</em></h3>
+          <p>
+            Production ML isn't about chasing a leaderboard score — it's about understanding which errors cost real
+            money. I optimize for the matrix that matters to the business, not the one that wins benchmarks. Most of my
+            work lives in the bottom-left cell: catching what would otherwise be missed.
+          </p>
+        </div>
+        <div class="confusion">
+          <div></div>
+          <div class="h-label">Pred · Yes</div>
+          <div class="h-label">Pred · No</div>
+          <div class="v-label">Act · Yes</div>
+          <div class="cell tp">
+            <div class="num">847</div>
+            <div class="lbl">True Pos.</div>
+          </div>
+          <div class="cell fn">
+            <div class="num">12</div>
+            <div class="lbl">False Neg.</div>
+          </div>
+          <div class="v-label">Act · No</div>
+          <div class="cell fp">
+            <div class="num">23</div>
+            <div class="lbl">False Pos.</div>
+          </div>
+          <div class="cell tn">
+            <div class="num">2,118</div>
+            <div class="lbl">True Neg.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="code-bg" style="top: 6rem; left: -2rem; max-width: 320px;">
+        @agent.tool
+        def search_docs(query: str) -> List[Doc]:
+        """Retrieve top-k documents."""
+        return retriever.invoke(query)
+
+        graph = StateGraph(AgentState)
+        graph.add_node("planner", planner_node)
+        graph.add_node("executor", executor_node)
+        graph.add_edge("planner", "executor")
+        app = graph.compile()
+      </div>
+
+      <div class="section-label">
+        <span class="num">03</span>
+        <span class="title">Experience</span>
+      </div>
+
+      <div class="timeline reveal">
+
+        <div class="timeline-item">
+          <div class="timeline-date">
+            Mar 2026 — Present
+            <div><span class="current">● Current</span></div>
+          </div>
+          <div>
+            <h3 class="timeline-role">Lead Machine Learning Engineer</h3>
+            <div class="timeline-company">Mavericks <span class="loc">— Pakistan</span></div>
+            <p class="timeline-desc">
+              Leading a 15-person team across GenAI, computer vision, forecasting, and AI automation. Architecting
+              agentic AI solutions on LangGraph and shipping internal BD-automation tooling. Setting technical
+              direction, reviewing solution architectures, and translating ambiguous business problems into deliverable
+              systems.
+            </p>
+            <div class="timeline-tags">
+              <span class="tag">LangGraph</span>
+              <span class="tag">Agentic AI</span>
+              <span class="tag">Team Leadership</span>
+              <span class="tag">Solution Design</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">Aug 2025 — Feb 2026</div>
+          <div>
+            <h3 class="timeline-role">Machine Learning Engineer</h3>
+            <div class="timeline-company">Nix Tech Kft. <span class="loc">— Budapest, Hungary</span></div>
+            <p class="timeline-desc">
+              Productionized end-to-end LLM and document-parsing systems. Built scalable AWS inference pipelines with
+              Bedrock, Lambda, and PGVector. Led RAG prototyping and evaluation (RAGAS), engineered the talent matching
+              engine, and shipped an autonomous support ecosystem integrating Twilio and Jira — cutting ticket response
+              times from hours to seconds.
+            </p>
+            <div class="timeline-tags">
+              <span class="tag">AWS Bedrock</span>
+              <span class="tag">RAG</span>
+              <span class="tag">Llama 3</span>
+              <span class="tag">PGVector</span>
+              <span class="tag">MLOps</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">Sep 2022 — Jul 2025</div>
+          <div>
+            <h3 class="timeline-role">Applied Machine Learning Engineer</h3>
+            <div class="timeline-company">Nextbridge Ltd. <span class="loc">— Lahore, Pakistan</span></div>
+            <p class="timeline-desc">
+              Built AutoXR medical CV, BreakUpAI (fine-tuned Llama 2 for California legal contexts), ModCityAI (RAG
+              grounded in localized data), and GeminiTwinAI (personalized LLM clones). Designed agentic GPT-4 workflows
+              with web search and image generation, and a hybrid document-parsing pipeline on Bedrock for unstructured
+              documents OCR couldn't handle.
+            </p>
+            <div class="timeline-tags">
+              <span class="tag">YOLOv8</span>
+              <span class="tag">Llama 2 Fine-tuning</span>
+              <span class="tag">GPT-4 Agents</span>
+              <span class="tag">3DSlicer</span>
+              <span class="tag">Medical Imaging</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">2019 — Present</div>
+          <div>
+            <h3 class="timeline-role">Freelance ML Engineer & Data Scientist</h3>
+            <div class="timeline-company">Upwork · Fiverr <span class="loc">— Remote, Global Clients</span></div>
+            <p class="timeline-desc">
+              Six years of independent client work — starting on Fiverr in 2019, expanding to Upwork in 2023 with
+              larger, more technical engagements. Specializing in GenAI integrations, RAG systems, custom ML pipelines,
+              and computer vision MVPs for startups and product teams worldwide.
+            </p>
+            <div class="timeline-tags">
+              <span class="tag">Upwork</span>
+              <span class="tag">Fiverr</span>
+              <span class="tag">Long-form client engagements</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- STACK AS EMBEDDING SCATTER -->
+    <section id="stack">
+      <div class="section-label">
+        <span class="num">04</span>
+        <span class="title">Stack — projected into 2D</span>
+      </div>
+
+      <div class="stack-wrap reveal">
+        <div class="stack-meta">
+          <span>t-SNE projection · 24 tools · perplexity = 5</span>
+          <div class="legend">
+            <span><span class="legend-dot" style="background: #b8ff5c"></span>GenAI</span>
+            <span><span class="legend-dot" style="background: #5cc8ff"></span>Cloud/MLOps</span>
+            <span><span class="legend-dot" style="background: #ff8a4c"></span>Data/DB</span>
+            <span><span class="legend-dot" style="background: #ff5c8a"></span>Languages/FW</span>
+          </div>
+        </div>
+        <div id="scatter">
+          <span class="scatter-axis x">dim_1 →</span>
+          <span class="scatter-axis y">dim_2 →</span>
+
+          <!-- GenAI cluster (c1, green) -->
+          <div class="point c1" style="left: 22%; top: 28%">
+            <div class="dot"></div><span class="lbl">LangChain</span>
+          </div>
+          <div class="point c1" style="left: 28%; top: 22%">
+            <div class="dot"></div><span class="lbl">LangGraph</span>
+          </div>
+          <div class="point c1" style="left: 18%; top: 36%">
+            <div class="dot"></div><span class="lbl">RAGAS</span>
+          </div>
+          <div class="point c1" style="left: 32%; top: 34%">
+            <div class="dot"></div><span class="lbl">Llama 2/3</span>
+          </div>
+          <div class="point c1" style="left: 24%; top: 42%">
+            <div class="dot"></div><span class="lbl">Hugging Face</span>
+          </div>
+          <div class="point c1" style="left: 36%; top: 26%">
+            <div class="dot"></div><span class="lbl">YOLOv8</span>
+          </div>
+          <div class="point c1" style="left: 14%; top: 25%">
+            <div class="dot"></div><span class="lbl">3DSlicer</span>
+          </div>
+
+          <!-- Cloud/MLOps cluster (c2, blue) -->
+          <div class="point c2" style="left: 72%; top: 25%">
+            <div class="dot"></div><span class="lbl">AWS Bedrock</span>
+          </div>
+          <div class="point c2" style="left: 78%; top: 32%">
+            <div class="dot"></div><span class="lbl">SageMaker</span>
+          </div>
+          <div class="point c2" style="left: 66%; top: 35%">
+            <div class="dot"></div><span class="lbl">Lambda</span>
+          </div>
+          <div class="point c2" style="left: 82%; top: 22%">
+            <div class="dot"></div><span class="lbl">Docker</span>
+          </div>
+          <div class="point c2" style="left: 70%; top: 18%">
+            <div class="dot"></div><span class="lbl">CI/CD</span>
+          </div>
+          <div class="point c2" style="left: 84%; top: 38%">
+            <div class="dot"></div><span class="lbl">n8n</span>
+          </div>
+
+          <!-- Data/DB cluster (c3, orange) -->
+          <div class="point c3" style="left: 24%; top: 70%">
+            <div class="dot"></div><span class="lbl">PGVector</span>
+          </div>
+          <div class="point c3" style="left: 32%; top: 76%">
+            <div class="dot"></div><span class="lbl">Pinecone</span>
+          </div>
+          <div class="point c3" style="left: 18%; top: 78%">
+            <div class="dot"></div><span class="lbl">ChromaDB</span>
+          </div>
+          <div class="point c3" style="left: 28%; top: 64%">
+            <div class="dot"></div><span class="lbl">PostgreSQL</span>
+          </div>
+          <div class="point c3" style="left: 14%; top: 68%">
+            <div class="dot"></div><span class="lbl">NoSQL</span>
+          </div>
+
+          <!-- Languages/Frameworks cluster (c4, pink) -->
+          <div class="point c4" style="left: 70%; top: 68%">
+            <div class="dot"></div><span class="lbl">Python</span>
+          </div>
+          <div class="point c4" style="left: 78%; top: 72%">
+            <div class="dot"></div><span class="lbl">PyTorch</span>
+          </div>
+          <div class="point c4" style="left: 66%; top: 78%">
+            <div class="dot"></div><span class="lbl">TensorFlow</span>
+          </div>
+          <div class="point c4" style="left: 82%; top: 66%">
+            <div class="dot"></div><span class="lbl">FastAPI</span>
+          </div>
+          <div class="point c4" style="left: 74%; top: 80%">
+            <div class="dot"></div><span class="lbl">Flask</span>
+          </div>
+          <div class="point c4" style="left: 88%; top: 74%">
+            <div class="dot"></div><span class="lbl">Streamlit</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FREELANCE -->
+    <section id="freelance">
+      <div class="section-label">
+        <span class="num">05</span>
+        <span class="title">For clients</span>
+      </div>
+
+      <div class="freelance reveal">
+        <div>
+          <h3>A long track record of <em>shipping for clients.</em></h3>
+          <p>
+            Active on Upwork and Fiverr — bringing the same production discipline I apply to my full-time work to every
+            engagement. Most engagements start with a 30-minute call to scope the problem before any proposal goes out.
+          </p>
+        </div>
+        <div class="freelance-stats">
+          <div class="stat">
+            <div class="num">6+</div>
+            <div class="label">Years freelancing</div>
+          </div>
+          <div class="stat">
+            <div class="num">3+</div>
+            <div class="label">Years full-time ML / GenAI</div>
+          </div>
+          <div class="stat">
+            <div class="num">15</div>
+            <div class="label">Engineers led at Mavericks</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="contact-tag">Available for select engagements</div>
+      <h2>Let's build something<br />that <em>actually ships.</em></h2>
+      <p>
+        Open to freelance, consulting, and contract work in GenAI, RAG, agentic systems, and applied computer vision.
+        Reach out — let's see if it's a fit.
+      </p>
+      <a href="mailto:shadwaqar28@gmail.com" class="contact-email">shadwaqar28@gmail.com</a>
+      <div class="socials">
+        <a href="https://github.com/WaqarMakki" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/muhammad-waqar-makki-651a171b7/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </section>
+
   </div>
-</nav>
 
-<div class="container">
-
-  <!-- HERO -->
-  <section class="hero" id="top">
-    <div class="hero-grid">
-      <div>
-        <div class="hero-meta">Lahore · Pakistan · GMT+5</div>
-        <h1>
-          Muhammad<br />
-          Waqar <em>Makki.</em>
-        </h1>
-        <p class="hero-tagline">
-          <strong>Lead Machine Learning Engineer</strong> shipping production GenAI, agentic systems, and computer vision. Six years translating research into systems that hold up under load.
-        </p>
-        <div class="hero-actions">
-          <a href="#work" class="btn btn-primary">
-            View Work <span class="arrow">→</span>
-          </a>
-          <a href="#contact" class="btn">
-            Get in touch <span class="arrow">→</span>
-          </a>
-        </div>
-      </div>
-
-      <aside class="hero-aside">
-        <div class="terminal-header">
-          <span>~/status.log</span>
-          <span>● live</span>
-        </div>
-        <div class="terminal-line">
-          <span class="prompt">role &gt;</span>
-          <span class="val">Lead ML Engineer</span>
-        </div>
-        <div class="terminal-line">
-          <span class="prompt">at &gt;&nbsp;&nbsp;</span>
-          <span class="val">Mavericks</span>
-          <span class="comment">// leading 15</span>
-        </div>
-        <div class="terminal-line">
-          <span class="prompt">focus &gt;</span>
-          <span class="val">Agentic AI · GenAI · CV</span>
-        </div>
-        <div class="terminal-line">
-          <span class="prompt">stack &gt;</span>
-          <span class="val">LangGraph · AWS Bedrock · YOLOv8</span>
-        </div>
-        <div class="terminal-line">
-          <span class="prompt">avail &gt;</span>
-          <span class="val">freelance · consulting</span>
-        </div>
-        <div class="terminal-line" style="margin-top: 1rem;">
-          <span class="prompt">_</span>
-          <span class="cursor-blink"></span>
-        </div>
-      </aside>
+  <!-- TRAINING LOG FOOTER -->
+  <div class="training-log">
+    <div class="log-header">
+      <span>~/build.log · final epoch</span>
+      <span>tail -f</span>
     </div>
-  </section>
+    <div class="ln"><span class="ts">[2026-05-16 09:42:11]</span><span class="info">INFO</span><span>Loading model:
+        portfolio_v2.7.ckpt</span></div>
+    <div class="ln"><span class="ts">[2026-05-16 09:42:14]</span><span class="ok">✓</span><span>All sections rendered ·
+        6 / 6 components active</span></div>
+    <div class="ln"><span class="ts">[2026-05-16 09:42:18]</span><span class="ok">✓</span><span>Site built · loss:
+        0.0023 · acc: 0.997 · ready_for_inference</span></div>
+    <div class="ln"><span class="ts">[2026-05-16 09:42:19]</span><span class="info">→</span><span>Listening for incoming
+        projects on port :hello@waqarmakki</span></div>
+  </div>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="section-label">
-      <span class="num">01</span>
-      <span class="title">About</span>
-    </div>
-    <div class="about-grid reveal">
-      <div class="about-sidebar">
-        <dl>
-          <dt>Based in</dt>
-          <dd>Lahore, Pakistan</dd>
-          <dt>Languages</dt>
-          <dd>English (C1), Urdu</dd>
-          <dt>Education</dt>
-          <dd>BS Computer Science<br/>University of Central Punjab<br/>GPA 3.55 · Merit Scholar</dd>
-          <dt>Freelance since</dt>
-          <dd>2019</dd>
-        </dl>
-      </div>
-      <div class="about-body">
-        <p>
-          I build <em>AI systems that ship.</em> Not prototypes that demo well — the kind that handle real traffic, real users, real edge cases.
-        </p>
-        <p>
-          Currently leading a 15-person team at Mavericks on agentic AI with LangGraph, internal automation tooling, computer vision, and forecasting. Previously productionized RAG and document-parsing pipelines at Nix Tech in Budapest, and before that engineered medical imaging systems and domain-specific LLMs at Nextbridge. Six years in, with three of them on the deep end of GenAI as the field grew up.
-        </p>
-      </div>
-    </div>
-  </section>
+  <footer>
+    <div>© 2026 Muhammad Waqar Makki</div>
+    <div>Trained in Lahore · Deployed worldwide</div>
+  </footer>
 
-  <!-- WORK / SELECTED CASE STUDIES -->
-  <section id="work">
-    <div class="section-label">
-      <span class="num">02</span>
-      <span class="title">Selected Work</span>
-    </div>
+  <script>
+    // === REVEAL ON SCROLL ===
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-    <div class="work-grid reveal">
+    // === NEURAL NETWORK CANVAS ===
+    (function neuralNet() {
+      const canvas = document.getElementById('neural-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let W, H, DPR;
 
-      <article class="work-card">
-        <div class="work-num">
-          <span>CASE / 001</span>
-          <span class="work-arrow">↗</span>
-        </div>
-        <h3 class="work-title">Intelligent Talent Matching Engine</h3>
-        <div class="work-meta">RAG · Llama 3 70B · AWS Bedrock</div>
-        <p class="work-desc">
-          Multi-stage RAG recruitment system that replaced manual candidate screening for an HR platform. Metadata-rich embeddings, hierarchical vector indexes, dual-pass scoring logic, and automated risk detection — built to reason over thousands of CVs with traceable matches.
-        </p>
-        <div class="work-metric">
-          <span class="num">+22%</span>
-          <span class="label">retrieval precision via<br/>iterative RAGAS benchmarking</span>
-        </div>
-      </article>
+      // Layer config: input(5), hidden1(7), hidden2(7), hidden3(5), output(3)
+      const layers = [5, 7, 7, 5, 3];
+      let nodes = [];
+      let edges = [];
+      let activations = [];
 
-      <article class="work-card">
-        <div class="work-num">
-          <span>CASE / 002</span>
-          <span class="work-arrow">↗</span>
-        </div>
-        <h3 class="work-title">AutoXR — Automated Spinal Analysis</h3>
-        <div class="work-meta">Computer Vision · YOLOv8 · Medical Imaging</div>
-        <p class="work-desc">
-          End-to-end vision system that detects anatomical landmarks across cervical, thoracic, lumbar, sacrum, and femur regions on radiographs, then computes Cobb angle, lordosis, and pelvic tilt automatically. Built with 3DSlicer-annotated segmentation data for production-grade precision.
-        </p>
-        <div class="work-metric">
-          <span class="num">5</span>
-          <span class="label">spinal regions analyzed<br/>in a single pipeline</span>
-        </div>
-      </article>
-
-      <article class="work-card">
-        <div class="work-num">
-          <span>CASE / 003</span>
-          <span class="work-arrow">↗</span>
-        </div>
-        <h3 class="work-title">Hybrid Document Parsing Pipeline</h3>
-        <div class="work-meta">AWS Bedrock · Titan · Nova Pro</div>
-        <p class="work-desc">
-          Cost-efficient ingestion system for unstructured documents that standard OCR couldn't touch. Vision + text models routed intelligently based on content type, with monitoring and logging baked in for a real production deployment. Cut API latency by 30% over the baseline architecture.
-        </p>
-        <div class="work-metric">
-          <span class="num">−30%</span>
-          <span class="label">inference latency<br/>through pipeline optimization</span>
-        </div>
-      </article>
-
-      <article class="work-card">
-        <div class="work-num">
-          <span>CASE / 004</span>
-          <span class="work-arrow">↗</span>
-        </div>
-        <h3 class="work-title">Hybrid 3D U-Net — Brain Tumor Segmentation</h3>
-        <div class="work-meta">PyTorch · BraTS'20 · Research</div>
-        <p class="work-desc">
-          Novel hybrid U-Net architecture for volumetric brain MRI segmentation, developed as a capstone research project. Outperformed the baseline within the same training cycle by rethinking the feature-fusion strategy across encoder-decoder paths.
-        </p>
-        <div class="work-metric">
-          <span class="num">0.79</span>
-          <span class="label">mean IoU<br/>(up from 0.59 baseline)</span>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="section-label">
-      <span class="num">03</span>
-      <span class="title">Experience</span>
-    </div>
-
-    <div class="timeline reveal">
-
-      <div class="timeline-item">
-        <div class="timeline-date">
-          Mar 2026 — Present
-          <div><span class="current">● Current</span></div>
-        </div>
-        <div>
-          <h3 class="timeline-role">Lead Machine Learning Engineer</h3>
-          <div class="timeline-company">Mavericks <span class="loc">— Pakistan</span></div>
-          <p class="timeline-desc">
-            Leading a 15-person team across GenAI, computer vision, forecasting, and AI automation. Architecting agentic AI solutions on LangGraph and shipping internal BD-automation tooling. Setting technical direction, reviewing solution architectures, and translating ambiguous business problems into deliverable systems.
-          </p>
-          <div class="timeline-tags">
-            <span class="tag">LangGraph</span>
-            <span class="tag">Agentic AI</span>
-            <span class="tag">Team Leadership</span>
-            <span class="tag">Solution Design</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-date">Aug 2025 — Feb 2026</div>
-        <div>
-          <h3 class="timeline-role">Machine Learning Engineer <em style="font-family: var(--mono); font-style: normal; color: var(--fg-faint); font-size: 0.7em;">(GenAI Focus)</em></h3>
-          <div class="timeline-company">Nix Tech Kft. <span class="loc">— Budapest, Hungary</span></div>
-          <p class="timeline-desc">
-            Productionized end-to-end LLM and document-parsing systems. Built scalable AWS inference pipelines with Bedrock, Lambda, and PGVector. Led RAG prototyping and evaluation (RAGAS), engineered the talent matching engine, and shipped an autonomous support ecosystem integrating Twilio and Jira — cutting ticket response times from hours to seconds.
-          </p>
-          <div class="timeline-tags">
-            <span class="tag">AWS Bedrock</span>
-            <span class="tag">RAG</span>
-            <span class="tag">Llama 3</span>
-            <span class="tag">PGVector</span>
-            <span class="tag">MLOps</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-date">Sep 2022 — Jul 2025</div>
-        <div>
-          <h3 class="timeline-role">Applied Machine Learning Engineer</h3>
-          <div class="timeline-company">Nextbridge Ltd. <span class="loc">— Lahore, Pakistan</span></div>
-          <p class="timeline-desc">
-            Built AutoXR medical CV, BreakUpAI (fine-tuned Llama 2 for California legal contexts), ModCityAI (RAG grounded in localized data), and GeminiTwinAI (personalized LLM clones). Designed agentic GPT-4 workflows with web search and image generation, and a hybrid document-parsing pipeline on Bedrock for unstructured documents OCR couldn't handle.
-          </p>
-          <div class="timeline-tags">
-            <span class="tag">YOLOv8</span>
-            <span class="tag">Llama 2 Fine-tuning</span>
-            <span class="tag">GPT-4 Agents</span>
-            <span class="tag">3DSlicer</span>
-            <span class="tag">Medical Imaging</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-date">2019 — Present</div>
-        <div>
-          <h3 class="timeline-role">Freelance ML Engineer & Data Scientist</h3>
-          <div class="timeline-company">Upwork · Fiverr <span class="loc">— Remote, Global Clients</span></div>
-          <p class="timeline-desc">
-            Six years of independent client work — starting on Fiverr in 2019, expanding to Upwork in 2023 with larger, more technical engagements. Specializing in GenAI integrations, RAG systems, custom ML pipelines, and computer vision MVPs for startups and product teams worldwide.
-          </p>
-          <div class="timeline-tags">
-            <span class="tag">Upwork</span>
-            <span class="tag">Fiverr</span>
-            <span class="tag">Long-form client engagements</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- STACK -->
-  <section id="stack">
-    <div class="section-label">
-      <span class="num">04</span>
-      <span class="title">Stack</span>
-    </div>
-
-    <div class="stack-grid reveal">
-      <div class="stack-cat">
-        <h4><span class="dot"></span>AI / GenAI</h4>
-        <ul>
-          <li>LangChain · LangGraph</li>
-          <li>RAGAS · Hugging Face</li>
-          <li>Llama 2/3 Fine-tuning</li>
-          <li>RAG Architectures</li>
-          <li>YOLOv8 · 3DSlicer</li>
-          <li>Agentic Workflows</li>
-        </ul>
-      </div>
-      <div class="stack-cat">
-        <h4><span class="dot"></span>Cloud & MLOps</h4>
-        <ul>
-          <li>AWS Bedrock</li>
-          <li>SageMaker · Lambda · S3</li>
-          <li>Docker · CI/CD</li>
-          <li>n8n · Monitoring</li>
-          <li>Production Pipelines</li>
-        </ul>
-      </div>
-      <div class="stack-cat">
-        <h4><span class="dot"></span>Data & Databases</h4>
-        <ul>
-          <li>PGVector · Pinecone</li>
-          <li>ChromaDB</li>
-          <li>PostgreSQL · NoSQL</li>
-          <li>SQL · Data Pipelines</li>
-        </ul>
-      </div>
-      <div class="stack-cat">
-        <h4><span class="dot"></span>Frameworks & Languages</h4>
-        <ul>
-          <li>PyTorch · TensorFlow</li>
-          <li>FastAPI · Flask · Streamlit</li>
-          <li>Python (Expert)</li>
-          <li>Bash · C/C++ · JavaScript</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- FREELANCE -->
-  <section id="freelance">
-    <div class="section-label">
-      <span class="num">05</span>
-      <span class="title">For clients</span>
-    </div>
-
-    <div class="freelance reveal">
-      <div>
-        <h3>A long track record of <em>shipping for clients.</em></h3>
-        <p>
-          Active on Upwork and Fiverr — bringing the same production discipline I apply to my full-time work to every engagement. Most engagements start with a 30-minute call to understand the problem before any proposal goes out.
-        </p>
-      </div>
-      <div class="freelance-stats">
-        <div class="stat">
-          <div class="num">6+</div>
-          <div class="label">Years freelancing</div>
-        </div>
-        <div class="stat">
-          <div class="num">3+</div>
-          <div class="label">Years full-time ML / GenAI</div>
-        </div>
-        <div class="stat">
-          <div class="num">15</div>
-          <div class="label">Engineers led at Mavericks</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="contact" id="contact">
-    <div class="contact-tag">● Available for select engagements</div>
-    <h2>Let's build something<br/>that <em>actually ships.</em></h2>
-    <p>
-      Open to freelance, consulting, and contract work in GenAI, RAG, agentic systems, and applied computer vision. Reach out — let's see if it's a fit.
-    </p>
-    <a href="mailto:shadwaqar28@gmail.com" class="contact-email">shadwaqar28@gmail.com</a>
-    <div class="socials">
-      <a href="https://github.com/WaqarMakki" target="_blank" rel="noopener">GitHub ↗</a>
-      <a href="https://linkedin.com/in/muhammad-waqar-makki" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="tel:+923323009715">+92 332 300 9715</a>
-    </div>
-  </section>
-
-</div>
-
-<footer>
-  <div>© 2026 Muhammad Waqar Makki</div>
-  <div>Built with care · Lahore</div>
-</footer>
-
-<script>
-  // Reveal on scroll
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        io.unobserve(e.target);
+      function resize() {
+        DPR = window.devicePixelRatio || 1;
+        W = canvas.offsetWidth;
+        H = canvas.offsetHeight;
+        canvas.width = W * DPR;
+        canvas.height = H * DPR;
+        ctx.scale(DPR, DPR);
+        buildNetwork();
       }
-    });
-  }, { threshold: 0.1 });
 
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+      function buildNetwork() {
+        nodes = [];
+        edges = [];
+        const xMargin = W * 0.12;
+        const usableW = W - xMargin * 2;
+        const layerSpacing = usableW / (layers.length - 1);
 
-  // Subtle parallax on hero terminal cursor focus
-  const aside = document.querySelector('.hero-aside');
-  if (aside && window.matchMedia('(min-width: 900px)').matches) {
-    document.addEventListener('mousemove', (e) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 6;
-      const y = (e.clientY / window.innerHeight - 0.5) * 6;
-      aside.style.transform = `translate(${x}px, ${y}px)`;
-    });
-  }
-</script>
+        layers.forEach((count, li) => {
+          const x = xMargin + li * layerSpacing;
+          const spacing = H / (count + 1);
+          for (let i = 0; i < count; i++) {
+            nodes.push({
+              x,
+              y: spacing * (i + 1),
+              layer: li,
+              idx: i,
+              r: 2.5 + Math.random() * 1.5,
+              pulse: 0,
+            });
+          }
+        });
+
+        // Edges
+        for (let li = 0; li < layers.length - 1; li++) {
+          const cur = nodes.filter(n => n.layer === li);
+          const nxt = nodes.filter(n => n.layer === li + 1);
+          cur.forEach(a => {
+            nxt.forEach(b => {
+              edges.push({
+                a, b,
+                weight: Math.random(),
+                active: 0,
+              });
+            });
+          });
+        }
+      }
+
+      function fireActivation() {
+        // Pick a random node in input layer, fire forward
+        const inputs = nodes.filter(n => n.layer === 0);
+        const start = inputs[Math.floor(Math.random() * inputs.length)];
+        activations.push({
+          node: start,
+          layer: 0,
+          progress: 0,
+          path: [start],
+        });
+      }
+
+      function step() {
+        ctx.clearRect(0, 0, W, H);
+
+        // Edges
+        edges.forEach(e => {
+          const baseAlpha = 0.04 + e.weight * 0.05;
+          ctx.strokeStyle = `rgba(232, 232, 227, ${baseAlpha})`;
+          ctx.lineWidth = 0.4;
+          ctx.beginPath();
+          ctx.moveTo(e.a.x, e.a.y);
+          ctx.lineTo(e.b.x, e.b.y);
+          ctx.stroke();
+
+          if (e.active > 0) {
+            ctx.strokeStyle = `rgba(184, 255, 92, ${e.active * 0.6})`;
+            ctx.lineWidth = 0.8 + e.active;
+            ctx.beginPath();
+            ctx.moveTo(e.a.x, e.a.y);
+            ctx.lineTo(e.b.x, e.b.y);
+            ctx.stroke();
+            e.active *= 0.92;
+          }
+        });
+
+        // Update activations
+        activations.forEach(act => {
+          act.progress += 0.025;
+          if (act.progress >= 1) {
+            // Move to next layer
+            const cur = act.node;
+            if (cur.layer < layers.length - 1) {
+              const nextNodes = nodes.filter(n => n.layer === cur.layer + 1);
+              const next = nextNodes[Math.floor(Math.random() * nextNodes.length)];
+              // Activate edge
+              const edge = edges.find(e => e.a === cur && e.b === next);
+              if (edge) edge.active = 1;
+              next.pulse = 1;
+              act.node = next;
+              act.progress = 0;
+            } else {
+              act.done = true;
+            }
+          }
+        });
+        activations = activations.filter(a => !a.done);
+
+        // Nodes
+        nodes.forEach(n => {
+          // Outer glow if pulsing
+          if (n.pulse > 0.05) {
+            const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 18);
+            grad.addColorStop(0, `rgba(184, 255, 92, ${n.pulse * 0.5})`);
+            grad.addColorStop(1, 'rgba(184, 255, 92, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, 18, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Core dot
+          const isPulsing = n.pulse > 0.05;
+          ctx.fillStyle = isPulsing
+            ? `rgba(184, 255, 92, ${0.6 + n.pulse * 0.4})`
+            : 'rgba(232, 232, 227, 0.4)';
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r + (isPulsing ? n.pulse * 2 : 0), 0, Math.PI * 2);
+          ctx.fill();
+
+          n.pulse *= 0.94;
+        });
+
+        requestAnimationFrame(step);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      step();
+
+      // Fire activations periodically
+      setInterval(fireActivation, 600);
+      fireActivation();
+      fireActivation();
+    })();
+
+    // === ANIMATED LOSS CURVE ===
+    (function lossCurve() {
+      const path = document.getElementById('loss-path');
+      const fill = document.getElementById('loss-fill');
+      const head = document.getElementById('loss-head');
+      const epochEl = document.getElementById('epoch-counter');
+      if (!path) return;
+
+      const W = 300, H = 80;
+      const points = [];
+      const N = 60;
+      let epoch = 1247;
+
+      // Generate a realistic-looking loss curve (decreasing with noise)
+      for (let i = 0; i < N; i++) {
+        const t = i / (N - 1);
+        // Exponential decay + noise
+        const base = 75 * Math.exp(-t * 3.2) + 4;
+        const noise = (Math.random() - 0.5) * 6 * (1 - t * 0.7);
+        const y = base + noise;
+        points.push({
+          x: t * W,
+          y: Math.max(2, Math.min(H - 2, y))
+        });
+      }
+
+      let phase = 0;
+      function render() {
+        phase += 0.005;
+        // Slowly evolve last few points to feel "live"
+        const last = points[points.length - 1];
+        last.y = 4 + Math.sin(phase * 3) * 1.5 + Math.random() * 0.8;
+
+        let d = `M ${points[0].x},${points[0].y}`;
+        let df = `M ${points[0].x},${H} L ${points[0].x},${points[0].y}`;
+        for (let i = 1; i < points.length; i++) {
+          d += ` L ${points[i].x},${points[i].y}`;
+          df += ` L ${points[i].x},${points[i].y}`;
+        }
+        df += ` L ${points[points.length - 1].x},${H} Z`;
+        path.setAttribute('d', d);
+        fill.setAttribute('d', df);
+        head.setAttribute('cx', last.x);
+        head.setAttribute('cy', last.y);
+
+        requestAnimationFrame(render);
+      }
+      render();
+
+      // Tick epoch
+      setInterval(() => {
+        epoch += Math.floor(Math.random() * 3) + 1;
+        epochEl.textContent = `epoch ${epoch}`;
+      }, 1800);
+    })();
+
+    // === ANIMATED METRIC TICKING ===
+    (function tickMetrics() {
+      const prec = document.getElementById('m-prec');
+      const rec = document.getElementById('m-rec');
+      const lat = document.getElementById('m-lat');
+      const f1 = document.getElementById('m-f1');
+      if (!prec) return;
+
+      setInterval(() => {
+        const p = 0.94 + (Math.random() - 0.5) * 0.008;
+        const r = 0.89 + (Math.random() - 0.5) * 0.008;
+        const l = 142 + Math.floor((Math.random() - 0.5) * 6);
+        const f = 0.91 + (Math.random() - 0.5) * 0.006;
+        prec.textContent = p.toFixed(2);
+        rec.textContent = r.toFixed(2);
+        lat.textContent = l;
+        f1.textContent = f.toFixed(2);
+      }, 1500);
+    })();
+
+    // === MOUSE PARALLAX ON DASHBOARD (desktop only) ===
+    const dash = document.querySelector('.ml-dash');
+    if (dash && window.matchMedia('(min-width: 900px)').matches) {
+      document.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 4;
+        const y = (e.clientY / window.innerHeight - 0.5) * 4;
+        dash.style.transform = `translate(${x}px, ${y}px)`;
+      });
+    }
+  </script>
 
 </body>
+
 </html>

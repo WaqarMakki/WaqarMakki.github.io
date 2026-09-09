@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhammad Waqar Makki — Lead ML Engineer · GenAI · Computer Vision</title>
+  <title>Muhammad Waqar Makki — Senior ML Engineer · Voice AI · GenAI · Computer Vision</title>
   <meta name="description"
-    content="Lead ML Engineer specializing in production GenAI, RAG architectures, agentic AI, and computer vision. 6+ years building scalable AI systems for global clients." />
+    content="Senior ML Engineer specializing in real-time voice AI, production GenAI, RAG architectures, and computer vision. Building scalable AI systems for global clients." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,9 +22,10 @@
       --border: #1f1f1f;
       --border-soft: #161616;
       --border-bright: #2a2a2a;
-      --fg: #e8e8e3;
-      --fg-dim: #8a8a82;
-      --fg-faint: #4a4a45;
+      --fg: #ece9e2;
+      --fg-dim: #a5a59c;
+      --fg-faint: #83837a;
+      --fg-ghost: #4a4a45;
       --accent: #b8ff5c;
       --accent-dim: #6b9633;
       --accent-warm: #ff8a4c;
@@ -48,8 +49,8 @@
       background: var(--bg);
       color: var(--fg);
       font-family: var(--mono);
-      font-size: 14px;
-      line-height: 1.6;
+      font-size: 15.5px;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
       background-image:
@@ -63,7 +64,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.4;
+      opacity: 0.16;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
@@ -163,7 +164,7 @@
       width: 100%;
       height: 100%;
       z-index: 0;
-      opacity: 0.55;
+      opacity: 0.28;
       pointer-events: none;
     }
 
@@ -222,17 +223,20 @@
 
     /* Attention-weight highlights */
     .att {
-      background: linear-gradient(180deg, transparent 60%, rgba(184, 255, 92, 0.18) 60%);
+      background: rgba(184, 255, 92, 0.12);
+      box-shadow: inset 0 -1px 0 rgba(184, 255, 92, 0.45);
       color: var(--fg);
-      padding: 0 2px;
+      padding: 0.08em 0.22em;
     }
 
     .att-2 {
-      background: linear-gradient(180deg, transparent 60%, rgba(92, 200, 255, 0.18) 60%);
+      background: rgba(92, 200, 255, 0.12);
+      box-shadow: inset 0 -1px 0 rgba(92, 200, 255, 0.45);
     }
 
     .att-3 {
-      background: linear-gradient(180deg, transparent 60%, rgba(255, 138, 76, 0.18) 60%);
+      background: rgba(255, 138, 76, 0.12);
+      box-shadow: inset 0 -1px 0 rgba(255, 138, 76, 0.45);
     }
 
     .hero-tagline {
@@ -1463,6 +1467,226 @@
         text-align: center;
       }
     }
+
+    /* ==========================================================
+       READABILITY LAYER
+       Appended last so it wins on specificity ties.
+       Two rules govern everything below:
+         mono  = data, labels, logs, metrics
+         serif = anything you actually read as a sentence
+       ========================================================== */
+
+    /* --- Portrait --- */
+    .portrait {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-bright);
+      flex-shrink: 0;
+    }
+
+    .portrait img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(0.35) contrast(1.04);
+      transition: filter 0.4s ease;
+    }
+
+    .portrait:hover img {
+      filter: grayscale(0) contrast(1);
+    }
+
+    .portrait-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
+      color: var(--fg-faint);
+    }
+
+    .portrait-sm {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px var(--bg), 0 0 0 3px rgba(184, 255, 92, 0.28);
+    }
+
+    .portrait-lg {
+      width: 100%;
+      max-width: 220px;
+      aspect-ratio: 4 / 5;
+      border-radius: 2px;
+      margin-bottom: 2rem;
+    }
+
+    .portrait-lg .portrait-fallback {
+      font-size: 1.4rem;
+    }
+
+    .hero-id {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-id .hero-meta {
+      margin-bottom: 0;
+    }
+
+    .hero-id .hero-meta::before {
+      display: none;
+    }
+
+    /* --- Prose: serif, generous leading, capped measure --- */
+    .timeline-desc,
+    .exp-desc,
+    .freelance p,
+    .contact p,
+    .about-body p:last-child {
+      font-family: var(--serif) !important;
+      font-weight: 400;
+      font-size: 1.02rem;
+      line-height: 1.75;
+      letter-spacing: 0;
+      color: var(--fg-dim);
+      max-width: 68ch;
+    }
+
+    .hero-tagline {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      line-height: 1.72;
+      max-width: 46ch;
+    }
+
+    .exp-hook {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--fg);
+    }
+
+    /* --- Small-text floor: nothing informational below 0.74rem --- */
+    .exp-category,
+    .dash-header,
+    .dash-section-title,
+    .about-sidebar dt,
+    .exp-id,
+    .exp-status,
+    .exp-metric .lbl,
+    .timeline-date,
+    .stat .label,
+    .section-label .title,
+    .filter-btn,
+    .nav-links a,
+    .nav-logo,
+    .contact-tag,
+    .hero-meta,
+    .scatter-axis,
+    .stack-meta,
+    .legend {
+      font-size: 0.76rem !important;
+      letter-spacing: 0.1em;
+    }
+
+    .exp-tags span,
+    .timeline-tags .tag {
+      font-size: 0.74rem !important;
+    }
+
+    .about-sidebar {
+      font-size: 0.86rem;
+    }
+
+    .about-sidebar dd {
+      line-height: 1.7;
+    }
+
+    /* --- Lift the dimmest text off the background --- */
+    .exp-category,
+    .about-sidebar dt,
+    .dash-header,
+    .exp-metric .lbl,
+    .timeline-date,
+    .stat .label,
+    .section-label .title,
+    .exp-id {
+      color: var(--fg-dim) !important;
+    }
+
+    /* --- Voice AI category marker --- */
+    .exp-category.cat-voice .marker {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* --- Decorative code watermarks: keep them behind, not in, the text --- */
+    .code-bg {
+      color: rgba(255, 255, 255, 0.025);
+      opacity: 0.7;
+    }
+
+    /* --- Visible keyboard focus --- */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    /* --- Respect reduced-motion --- */
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      #neural-canvas {
+        display: none;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* --- Mobile --- */
+    @media (max-width: 900px) {
+      .portrait-lg {
+        max-width: 150px;
+      }
+
+      .hero-id {
+        gap: 0.9rem;
+      }
+
+      .portrait-sm {
+        width: 52px;
+        height: 52px;
+      }
+
+      .timeline-desc,
+      .exp-desc,
+      .freelance p,
+      .contact p,
+      .about-body p:last-child {
+        font-size: 0.98rem;
+      }
+    }
   </style>
 </head>
 
@@ -1471,9 +1695,11 @@
   <nav>
     <div class="nav-logo">M.W.M <span class="pulse"></span></div>
     <div class="nav-links">
+      <a href="#about"><span class="idx">01</span>About</a>
       <a href="#work"><span class="idx">02</span>Work</a>
       <a href="#experience"><span class="idx">03</span>Experience</a>
       <a href="#stack"><span class="idx">04</span>Stack</a>
+      <a href="#freelance"><span class="idx">05</span>Clients</a>
       <a href="#contact"><span class="idx">06</span>Contact</a>
     </div>
   </nav>
@@ -1485,16 +1711,23 @@
       <canvas id="neural-canvas"></canvas>
       <div class="hero-content">
         <div>
-          <div class="hero-meta"><span class="live-dot"></span>Lahore · Pakistan · GMT+5 · Available</div>
+          <div class="hero-id">
+            <div class="portrait portrait-sm">
+              <img src="assets/waqar.jpg" alt="Muhammad Waqar Makki" onerror="this.remove()" />
+              <span class="portrait-fallback">MWM</span>
+            </div>
+            <div class="hero-meta"><span class="live-dot"></span>Lahore · Pakistan · GMT+5 · Available</div>
+          </div>
           <h1>
             Building <em>AI</em><br />
             that actually<br />
             <em>ships.</em>
           </h1>
           <p class="hero-tagline">
-            I'm <strong>Muhammad Waqar Makki</strong> — <span class="att">Lead Machine Learning Engineer</span> shipping
-            <span class="att-2">production GenAI</span>, agentic systems, and <span class="att-3">computer
-              vision</span>. Six years translating research into systems that hold up under real load.
+            I'm <strong>Muhammad Waqar Makki</strong> — <span class="att">Senior Machine Learning Engineer</span>
+            building <span class="att-2">real-time voice agents</span>, production GenAI, and <span
+              class="att-3">computer
+              vision</span>. Four years translating research into systems that hold up under real load.
           </p>
           <div class="hero-actions">
             <a href="#work" class="btn btn-primary">
@@ -1509,7 +1742,7 @@
         <!-- ML DASHBOARD -->
         <aside class="ml-dash">
           <div class="dash-header">
-            <span>run <span class="run-id">portfolio-v2.7</span></span>
+            <span>run <span class="run-id">portfolio-v3.0</span></span>
             <span class="status">live</span>
           </div>
           <div class="dash-body">
@@ -1524,7 +1757,7 @@
               <svg viewBox="0 0 300 80" preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="lossGrad" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0%" stop-color="#b8ff5c" stop-opacity="0.4" />
+                    <stop offset="0%" stop-color="#b8ff5c" stop-opacity="0.28" />
                     <stop offset="100%" stop-color="#b8ff5c" stop-opacity="0" />
                   </linearGradient>
                 </defs>
@@ -1595,6 +1828,10 @@
       </div>
       <div class="about-grid reveal">
         <div class="about-sidebar">
+          <div class="portrait portrait-lg">
+            <img src="assets/waqar.jpg" alt="Muhammad Waqar Makki" onerror="this.remove()" />
+            <span class="portrait-fallback">MWM</span>
+          </div>
           <dl>
             <dt>Based in</dt>
             <dd>Lahore, Pakistan</dd>
@@ -1605,7 +1842,7 @@
             <dt>Freelance since</dt>
             <dd>2019</dd>
             <dt>Specialization</dt>
-            <dd>GenAI · RAG · Agentic AI<br />Computer Vision · MLOps</dd>
+            <dd>Voice AI · GenAI · RAG<br />Agentic AI · Computer Vision · MLOps</dd>
           </dl>
         </div>
         <div class="about-body">
@@ -1614,10 +1851,12 @@
             real users, and the messy edge cases that only show up in production.
           </p>
           <p>
-            Currently leading a 15-person team at Mavericks on agentic AI with LangGraph, internal automation tooling,
-            computer vision, and forecasting. Previously productionized RAG and document-parsing pipelines at Nix Tech
-            in Budapest, and before that engineered medical imaging systems and domain-specific LLMs at Nextbridge. Six
-            years in — three of them on the deep end of GenAI as the field grew up.
+            Right now I'm at Nextbridge building a voice-to-voice AI interviewer — a conversational agent that runs
+            first-round candidate screenings end to end, with automated scoring and integrity monitoring. Making a voice
+            agent feel natural turns out to be a systems problem as much as a model problem: turn detection, barge-in
+            handling, and finding milliseconds wherever they hide. Before this I led AI automation work at Mavericks,
+            productionized RAG and document-parsing pipelines at Nix Tech in Budapest, and spent three years at
+            Nextbridge on medical imaging and domain-specific LLMs — which is where I started.
           </p>
         </div>
       </div>
@@ -1632,7 +1871,8 @@
 
       <div class="work-filter reveal">
         <span class="filter-label">Filter:</span>
-        <button class="filter-btn active" data-cat="all">All <span class="count">10</span></button>
+        <button class="filter-btn active" data-cat="all">All <span class="count">11</span></button>
+        <button class="filter-btn" data-cat="voice">Voice AI <span class="count">1</span></button>
         <button class="filter-btn" data-cat="genai">GenAI & RAG <span class="count">3</span></button>
         <button class="filter-btn" data-cat="agent">Agentic AI <span class="count">3</span></button>
         <button class="filter-btn" data-cat="cv">Computer Vision <span class="count">2</span></button>
@@ -1640,6 +1880,56 @@
       </div>
 
       <div class="work-grid reveal" id="work-grid">
+
+        <!-- EXP 000 — Voice Interviewer -->
+        <article class="exp-card" data-cat="voice">
+          <div class="exp-arrow">↗</div>
+          <div class="exp-head">
+            <span class="exp-id">exp_000 · voice-interviewer</span>
+            <span class="exp-status">in production</span>
+          </div>
+          <div class="exp-body">
+            <span class="exp-category cat-voice"><span class="marker"></span>Voice AI · Real-Time</span>
+            <h3 class="exp-title">Voice-to-Voice AI Interviewer</h3>
+            <div class="exp-hook">A conversational agent that runs first-round screenings end to end — and sounds like
+              it's listening.</div>
+            <div class="exp-tags">
+              <span>LiveKit</span><span>Groq</span><span>Cartesia</span><span>vLLM</span>
+            </div>
+            <p class="exp-desc">
+              Full-duplex speech pipeline over WebRTC with turn detection, barge-in handling, and interruption
+              recovery, so candidates can talk over the agent the way they would a person. Questions adapt to answers
+              and to the target role. An ATS scoring engine maps each transcript to a competency rubric with
+              per-criterion justification — prototyped on Ollama, migrated to vLLM for continuous batching across
+              concurrent sessions. Proctoring flags integrity risks for human review rather than auto-rejecting anyone.
+            </p>
+          </div>
+          <div class="exp-metrics-grid three">
+            <div class="exp-metric">
+              <div class="lbl">speech loop</div>
+              <div class="val accent">full-duplex</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,20 15,8 30,16 45,5 60,14 75,7 90,12 100,6" fill="none" stroke="#b8ff5c"
+                    stroke-width="1" />
+                </svg></div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">serving</div>
+              <div class="val">Ollama → vLLM</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,18 20,16 40,12 55,7 70,5 85,4 100,3" fill="none" stroke="#5cc8ff"
+                    stroke-width="1" />
+                </svg></div>
+            </div>
+            <div class="exp-metric">
+              <div class="lbl">screening Δ</div>
+              <div class="val">manual → autonomous</div>
+              <div class="exp-sparkline"><svg viewBox="0 0 100 24" preserveAspectRatio="none">
+                  <polyline points="0,4 25,7 50,9 75,11 100,13" fill="none" stroke="#ff8a4c" stroke-width="1" />
+                </svg></div>
+            </div>
+          </div>
+        </article>
 
         <!-- EXP 001 — Talent Matching -->
         <article class="exp-card" data-cat="genai">
@@ -2171,23 +2461,44 @@
 
         <div class="timeline-item">
           <div class="timeline-date">
-            Mar 2026 — Present
+            Aug 2026 — Present
             <div><span class="current">● Current</span></div>
           </div>
           <div>
-            <h3 class="timeline-role">Lead Machine Learning Engineer</h3>
-            <div class="timeline-company">Mavericks <span class="loc">— Pakistan</span></div>
+            <h3 class="timeline-role">Senior Machine Learning Engineer</h3>
+            <div class="timeline-company">Nextbridge Ltd. <span class="loc">— Lahore, Pakistan</span></div>
             <p class="timeline-desc">
-              Leading a 15-person team across GenAI, computer vision, forecasting, and AI automation. Architecting
-              agentic AI solutions on LangGraph and shipping internal BD-automation tooling. Setting technical
-              direction, reviewing solution architectures, and translating ambiguous business problems into deliverable
-              systems.
+              Leading development of a real-time voice-to-voice AI interviewer: full-duplex speech on LiveKit, Groq for
+              low-latency inference, Cartesia for streaming synthesis. Built the ATS scoring engine that maps
+              transcripts to competency rubrics — prototyped on Ollama, moved to vLLM for production throughput — plus
+              proctoring for identity, gaze, and audio anomalies. I own the self-hosted serving stack end to end.
             </p>
             <div class="timeline-tags">
-              <span class="tag">LangGraph</span>
+              <span class="tag">LiveKit</span>
+              <span class="tag">vLLM</span>
+              <span class="tag">Groq</span>
+              <span class="tag">Cartesia</span>
+              <span class="tag">Real-Time Systems</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">Mar 2026 — Jul 2026</div>
+          <div>
+            <h3 class="timeline-role">Senior Machine Learning Engineer</h3>
+            <div class="timeline-company">Mavericks United <span class="loc">— Lahore, Pakistan</span></div>
+            <p class="timeline-desc">
+              Owned solution architecture for internal AI automation, and mentored junior engineers on LLM evaluation
+              and retrieval design. Built the BD Automation platform: agentic workflows combining web scraping,
+              structured extraction, and RAG over internal proposal archives to qualify leads and draft outreach that
+              previously took hours per opportunity.
+            </p>
+            <div class="timeline-tags">
               <span class="tag">Agentic AI</span>
-              <span class="tag">Team Leadership</span>
+              <span class="tag">RAG</span>
               <span class="tag">Solution Design</span>
+              <span class="tag">Mentoring</span>
             </div>
           </div>
         </div>
@@ -2217,7 +2528,8 @@
           <div class="timeline-date">Sep 2022 — Jul 2025</div>
           <div>
             <h3 class="timeline-role">Applied Machine Learning Engineer</h3>
-            <div class="timeline-company">Nextbridge Ltd. <span class="loc">— Lahore, Pakistan</span></div>
+            <div class="timeline-company">Nextbridge Ltd. <span class="loc">— Lahore, Pakistan · first tenure</span>
+            </div>
             <p class="timeline-desc">
               Built AutoXR medical CV, BreakUpAI (fine-tuned Llama 2 for California legal contexts), ModCityAI (RAG
               grounded in localized data), and GeminiTwinAI (personalized LLM clones). Designed agentic GPT-4 workflows
@@ -2264,7 +2576,7 @@
 
       <div class="stack-wrap reveal">
         <div class="stack-meta">
-          <span>t-SNE projection · 24 tools · perplexity = 5</span>
+          <span>t-SNE projection · 28 tools · perplexity = 5</span>
           <div class="legend">
             <span><span class="legend-dot" style="background: #b8ff5c"></span>GenAI</span>
             <span><span class="legend-dot" style="background: #5cc8ff"></span>Cloud/MLOps</span>
@@ -2298,6 +2610,12 @@
           <div class="point c1" style="left: 14%; top: 25%">
             <div class="dot"></div><span class="lbl">3DSlicer</span>
           </div>
+          <div class="point c1" style="left: 42%; top: 18%">
+            <div class="dot"></div><span class="lbl">LiveKit</span>
+          </div>
+          <div class="point c1" style="left: 48%; top: 27%">
+            <div class="dot"></div><span class="lbl">Cartesia</span>
+          </div>
 
           <!-- Cloud/MLOps cluster (c2, blue) -->
           <div class="point c2" style="left: 72%; top: 25%">
@@ -2317,6 +2635,12 @@
           </div>
           <div class="point c2" style="left: 84%; top: 38%">
             <div class="dot"></div><span class="lbl">n8n</span>
+          </div>
+          <div class="point c2" style="left: 60%; top: 27%">
+            <div class="dot"></div><span class="lbl">vLLM</span>
+          </div>
+          <div class="point c2" style="left: 56%; top: 17%">
+            <div class="dot"></div><span class="lbl">Groq</span>
           </div>
 
           <!-- Data/DB cluster (c3, orange) -->
@@ -2381,12 +2705,12 @@
             <div class="label">Years freelancing</div>
           </div>
           <div class="stat">
-            <div class="num">3+</div>
+            <div class="num">4+</div>
             <div class="label">Years full-time ML / GenAI</div>
           </div>
           <div class="stat">
-            <div class="num">15</div>
-            <div class="label">Engineers led at Mavericks</div>
+            <div class="num">10+</div>
+            <div class="label">Systems shipped to production</div>
           </div>
         </div>
       </div>
@@ -2416,13 +2740,13 @@
       <span>~/build.log · final epoch</span>
       <span>tail -f</span>
     </div>
-    <div class="ln"><span class="ts">[2026-05-16 09:42:11]</span><span class="info">INFO</span><span>Loading model:
-        portfolio_v2.7.ckpt</span></div>
-    <div class="ln"><span class="ts">[2026-05-16 09:42:14]</span><span class="ok">✓</span><span>All sections rendered ·
+    <div class="ln"><span class="ts">[2026-09-09 09:42:11]</span><span class="info">INFO</span><span>Loading model:
+        portfolio_v3.0.ckpt</span></div>
+    <div class="ln"><span class="ts">[2026-09-09 09:42:14]</span><span class="ok">✓</span><span>All sections rendered ·
         6 / 6 components active</span></div>
-    <div class="ln"><span class="ts">[2026-05-16 09:42:18]</span><span class="ok">✓</span><span>Site built · loss:
+    <div class="ln"><span class="ts">[2026-09-09 09:42:18]</span><span class="ok">✓</span><span>Site built · loss:
         0.0023 · acc: 0.997 · ready_for_inference</span></div>
-    <div class="ln"><span class="ts">[2026-05-16 09:42:19]</span><span class="info">→</span><span>Listening for incoming
+    <div class="ln"><span class="ts">[2026-09-09 09:42:19]</span><span class="info">→</span><span>Listening for incoming
         projects on port :hello@waqarmakki</span></div>
   </div>
 
@@ -2619,7 +2943,8 @@
         // Exponential decay + noise
         const base = 75 * Math.exp(-t * 3.2) + 4;
         const noise = (Math.random() - 0.5) * 6 * (1 - t * 0.7);
-        const y = base + noise;
+        // SVG y grows downward, so a falling loss must map to a growing y
+        const y = H - (base + noise);
         points.push({
           x: t * W,
           y: Math.max(2, Math.min(H - 2, y))
@@ -2631,7 +2956,7 @@
         phase += 0.005;
         // Slowly evolve last few points to feel "live"
         const last = points[points.length - 1];
-        last.y = 4 + Math.sin(phase * 3) * 1.5 + Math.random() * 0.8;
+        last.y = H - (4 + Math.sin(phase * 3) * 1.5 + Math.random() * 0.8);
 
         let d = `M ${points[0].x},${points[0].y}`;
         let df = `M ${points[0].x},${H} L ${points[0].x},${points[0].y}`;
